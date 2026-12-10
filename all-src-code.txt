@@ -1,0 +1,8489 @@
+﻿
+
+========================================
+FILE: D:\Projects\typii\src\App.js
+========================================
+
+import React from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import Navbar from "./components/Navbar";
+
+import Dashboard from "./pages/Dashboard";
+import Lessons from "./pages/Lessons";
+import Practice from "./pages/Practice";
+import Tests from "./pages/Tests";
+import Settings from "./pages/Settings";
+import WeakKeyDetection from "./pages/WeakKeyDetection";
+const App = () => {
+  return (
+    <div>
+      <Navbar />
+
+      <Routes>
+        <Route
+          path="/"
+          element={<Navigate to="/dashboard" replace />}
+        />
+        <Route
+  path="/weak-keys"
+  element={<WeakKeyDetection />}
+/>
+
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/lessons" element={<Lessons />} />
+        <Route path="/practice" element={<Practice />} />
+        <Route path="/tests" element={<Tests />} />
+        <Route path="/settings" element={<Settings />} />
+
+        <Route
+          path="*"
+          element={<h1>404 - Page Not Found</h1>}
+        />
+      </Routes>
+    </div>
+  );
+};
+
+export default App;
+
+
+
+========================================
+FILE: D:\Projects\typii\src\index.js
+========================================
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App';
+
+const root = ReactDOM.createRoot(
+  document.getElementById('root')
+);
+
+root.render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);
+
+
+========================================
+FILE: D:\Projects\typii\src\reportWebVitals.js
+========================================
+const reportWebVitals = onPerfEntry => {
+  if (onPerfEntry && onPerfEntry instanceof Function) {
+    import('web-vitals').then(({ getCLS, getFID, getFCP, getLCP, getTTFB }) => {
+      getCLS(onPerfEntry);
+      getFID(onPerfEntry);
+      getFCP(onPerfEntry);
+      getLCP(onPerfEntry);
+      getTTFB(onPerfEntry);
+    });
+  }
+};
+
+export default reportWebVitals;
+
+
+
+========================================
+FILE: D:\Projects\typii\src\setupTests.js
+========================================
+// jest-dom adds custom jest matchers for asserting on DOM nodes.
+// allows you to do things like:
+// expect(element).toHaveTextContent(/react/i)
+// learn more: https://github.com/testing-library/jest-dom
+import '@testing-library/jest-dom';
+
+
+
+========================================
+FILE: D:\Projects\typii\src\styles.css
+========================================
+
+/* =========================================================
+   TYPING APP â€” GLOBAL DESIGN SYSTEM
+   Theme: Hacker blue + glassmorphism
+========================================================= */
+
+/* 1. COLOR PALETTE */
+:root {
+  color-scheme: dark;
+
+  /* Hacker blue palette */
+  --bg-main: #050b18;
+  --bg-navbar: rgba(5, 12, 28, 0.78);
+  --bg-surface: rgba(12, 25, 48, 0.62);
+  --bg-surface-2: rgba(18, 43, 78, 0.72);
+  --bg-surface-3: rgba(26, 58, 101, 0.78);
+  --bg-hero: rgba(13, 37, 72, 0.78);
+
+  --accent: #39a9ff;
+  --accent-strong: #1687ed;
+  --accent-soft: rgba(57, 169, 255, 0.14);
+
+  --text-main: #edf6ff;
+  --text-soft: #b8cce3;
+  --text-muted: #7893b4;
+
+  --border: rgba(91, 159, 226, 0.2);
+  --border-strong: rgba(65, 166, 255, 0.48);
+
+  --success: #49b4d7;
+  --error: #ff5f79;
+  --info: #62bdff;
+
+  --radius-sm: 8px;
+  --radius-md: 13px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+
+  --shadow-card: 0 12px 35px rgba(0, 0, 0, 0.28);
+  --transition: 200ms ease;
+}
+
+/* 2. RESET + BASE */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  padding: 0;
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  overflow-wrap: break-word;
+}
+
+/* 3. SHARED PAGE LAYOUT */
+.dashboard,
+.lessons,
+.nextpages,
+.lessons-page,
+.practice-page,
+.tests-page,
+.settings-page {
+  width: 100%;
+  min-height: calc(100vh - 52px);
+  color: var(--text-main);
+  background: var(--bg-main);
+}
+
+.dashboard,
+.lessons,
+.nextpages {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 22px;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nextpages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 4. NAVBAR */
+.Navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--bg-navbar);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--text-soft);
+  font-size: 13px;
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--accent);
+  background: var(--bg-surface-2);
+}
+
+.nav-link.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+/* 5. SHARED TYPOGRAPHY */
+.section-label {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.section-heading .section-label,
+.section-heading .section-title {
+  margin: 0;
+}
+
+/* 6. BUTTON SYSTEM */
+.btn-learn,
+.btn-test,
+.practice-button,
+.back-to-lessons,
+.lesson-complete button,
+.practice-empty button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.btn-learn,
+.practice-button,
+.lesson-complete button,
+.practice-empty button {
+  color: #041326;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-learn:hover,
+.practice-button:hover,
+.lesson-complete button:hover,
+.practice-empty button:hover {
+  background: #9ac8f6;
+  border-color: #9ac8f6;
+  transform: translateY(-1px);
+}
+
+.btn-test,
+.back-to-lessons {
+  color: var(--text-main);
+  background: var(--bg-surface-2);
+  border-color: var(--border-strong);
+}
+
+.btn-test:hover,
+.back-to-lessons:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--bg-surface-3);
+}
+
+/* 7. DASHBOARD HERO / BANNER */
+.banner-container {
+  width: 100%;
+  min-height: 230px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(120deg, var(--bg-hero), var(--bg-surface));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-main);
+  box-shadow: var(--shadow-card);
+}
+
+.ban-top {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.title-1,
+.title-2 {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -1px;
+}
+
+.title-1 {
+  color: var(--text-main);
+}
+
+.title-2 {
+  color: var(--accent);
+}
+
+.ban-content {
+  max-width: 480px;
+  margin: 15px 0;
+  color: var(--text-soft);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ban-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* 8. DASHBOARD STAT CARDS */
+.levels,
+.cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.card-container {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-main);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+
+.card-container:hover {
+  background: var(--bg-surface-2);
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+
+.card-header {
+  padding: 14px 14px 5px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.card-content {
+  padding: 5px 14px;
+  color: var(--text-main);
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.card-footer {
+  padding: 5px 14px 14px;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* 9. LESSONS PAGE */
+.lessons-page {
+  padding: 38px 20px 70px;
+}
+
+.lessons-container {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.lessons-heading {
+  margin-bottom: 27px;
+}
+
+.lessons-heading h1 {
+  margin: 0 0 9px;
+  color: var(--text-main);
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.lessons-heading p {
+  margin: 0;
+  max-width: 600px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.lesson-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.filter-btn {
+  padding: 9px 13px;
+  color: var(--text-soft);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 11px;
+  transition: var(--transition);
+}
+
+.filter-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent-strong);
+}
+
+.filter-btn.active {
+  color: #041326;
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 800;
+}
+
+.lesson-section {
+  margin-bottom: 32px;
+}
+
+.lesson-section h2 {
+  margin: 0 0 14px;
+  color: var(--text-main);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+/* Lesson cards */
+.lesson-card,
+.lesson-container {
+  width: 100%;
+  min-width: 0;
+  min-height: 130px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-main);
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+
+.lesson-card:hover,
+.lesson-container:hover {
+  background: var(--bg-surface-2);
+  border-color: var(--accent-strong);
+  transform: translateY(-2px);
+}
+
+.lesson-card {
+  cursor: pointer;
+}
+
+.lesson-icon {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 23px;
+}
+
+.lesson-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson-info h3,
+.lesson-card h3 {
+  margin: 5px 0 7px;
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lesson-info p,
+.lesson-card p {
+  margin: 5px 0 10px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.lesson-info small {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.lesson-xp {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.lesson-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.lesson-card-footer span:first-child,
+.lesson-arrow {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.lesson-arrow {
+  font-size: 18px;
+}
+
+/* 10. DASHBOARD CONTINUE SECTION */
+.continue-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.dashboard-lesson-card {
+  width: 100%;
+  min-height: 84px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+
+.dashboard-lesson-card:hover {
+  background: var(--bg-surface-2);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.dashboard-lesson-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.dashboard-lesson-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-lesson-level {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.dashboard-lesson-title {
+  margin: 0 0 5px;
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dashboard-lesson-description {
+  margin: 0 0 7px;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.dashboard-lesson-progress-text {
+  display: block;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.dashboard-lesson-progress-bar,
+.progress-bar {
+  width: 100%;
+  height: 5px;
+  margin-top: 7px;
+  overflow: hidden;
+  background: var(--bg-surface-3);
+  border-radius: 20px;
+}
+
+.dashboard-lesson-progress-fill,
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+  transition: width 300ms ease;
+}
+
+.dashboard-lesson-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 9px 13px;
+  color: #041326;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 800;
+  transition: var(--transition);
+}
+
+.dashboard-lesson-button:hover {
+  background: #9ccbfa;
+  border-color: #9ccbfa;
+}
+
+/* 11. QUICK LINKS */
+.quick-links,
+.dashboard-links {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.quick-card {
+  min-width: 0;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-main);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+
+.quick-card:hover {
+  background: var(--bg-surface-2);
+  border-color: var(--accent-strong);
+  transform: translateY(-2px);
+}
+
+.quick-card span {
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.quick-card strong {
+  font-size: 11px;
+}
+
+.quick-card p {
+  margin: 5px 0 0;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+/* 12. PRACTICE PAGE */
+.practice-page {
+  padding: 34px 20px 60px;
+}
+
+.practice-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.practice-header {
+  margin-bottom: 25px;
+}
+
+.back-to-lessons {
+  margin-bottom: 22px;
+}
+
+.practice-header h1 {
+  margin: 8px 0;
+  color: var(--text-main);
+  font-size: clamp(25px, 4vw, 34px);
+}
+
+.practice-header p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.practice-info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.practice-info > div {
+  min-width: 0;
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.practice-info span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.practice-info strong {
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.practice-instructions {
+  margin-bottom: 20px;
+  padding: 17px 19px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(120, 178, 237, 0.24);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+}
+
+.practice-instructions h3 {
+  margin: 0 0 7px;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.practice-instructions p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.practice-keyboard-card,
+.lesson-progress-card {
+  margin-bottom: 20px;
+  padding: 22px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.practice-card-heading {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.practice-card-heading h2 {
+  margin: 0 0 6px;
+  color: var(--text-main);
+  font-size: 18px;
+}
+
+.practice-card-heading p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.practice-status {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(120, 178, 237, 0.22);
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.lesson-progress-card h3 {
+  margin: 0 0 15px;
+  color: var(--text-main);
+  font-size: 16px;
+}
+
+.lesson-progress-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  background: var(--bg-surface-3);
+  border-radius: 20px;
+}
+
+.lesson-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+  transition: width 200ms ease;
+}
+
+.lesson-progress-card > p {
+  margin: 9px 0 0;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.lesson-complete {
+  margin-top: 20px;
+  padding: 18px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(120, 178, 237, 0.22);
+  border-radius: var(--radius-md);
+}
+
+.lesson-complete h3 {
+  margin: 0 0 7px;
+  color: var(--accent);
+}
+
+.lesson-complete p {
+  color: var(--text-soft);
+}
+
+.practice-empty {
+  max-width: 500px;
+  margin: 100px auto;
+  padding: 35px;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.practice-empty h2 {
+  color: var(--text-main);
+}
+
+.practice-empty p {
+  margin-bottom: 22px;
+  color: var(--text-muted);
+}
+
+/* =====================================================
+   13. VIRTUAL KEYBOARD
+   Wide layout + circular keys + finger colors
+===================================================== */
+
+/* Main container */
+.typing-keyboard-container {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  color: var(--text-main);
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   TYPING TEXT
+===================================================== */
+
+.typing-target {
+  width: 96%;
+  min-height: 90px;
+  margin: 0 auto 22px;
+  color: var(--text-main);
+  font-family: "Courier New", monospace;
+  font-size: clamp(21px, 2.5vw, 34px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+  overflow-wrap: anywhere;
+}
+
+.typed-character {
+  color: var(--success);
+}
+
+.pending-character {
+  color: var(--text-soft);
+}
+
+.current-character {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-bottom: 3px solid var(--accent);
+}
+
+.error-character {
+  color: var(--error);
+  background: rgba(240, 106, 98, 0.15);
+  border-radius: 3px;
+}
+
+/* =====================================================
+   PROGRESS BAR
+===================================================== */
+
+.keyboard-progress {
+  width: 96%;
+  height: 6px;
+  margin: 0 auto 25px;
+  overflow: hidden;
+  background: var(--bg-surface-3);
+  border-radius: 20px;
+}
+
+.keyboard-progress-fill {
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+  transition: width 150ms ease;
+}
+
+/* =====================================================
+   KEYBOARD OUTER CONTAINER
+===================================================== */
+
+.virtual-keyboard {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 14px;
+
+  background: #0b1930;
+  border: none;
+  border-radius: 22px;
+
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   KEYBOARD LAYOUT
+===================================================== */
+
+.keyboard-layout {
+  width: 100%;
+  min-width: 760px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =====================================================
+   KEYBOARD ROWS
+===================================================== */
+
+.keyboard-row {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  box-sizing: border-box;
+}
+
+/* Home row needs 32 grid columns */
+.keyboard-row.row-3 {
+  grid-template-columns: repeat(32, minmax(0 , 1fr));
+}
+
+/* =====================================================
+   INDIVIDUAL KEYS
+===================================================== */
+
+.keyboard-key {
+  position: relative;
+  
+  width: min(100%, 68px);
+  height: 64px;
+  aspect-ratio: 1 / 1;
+
+  justify-self: center;
+  align-self: center;
+
+  padding: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #17243b;
+  background: var(--finger-color, #8aa5c1);
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+
+  font-family: Arial, sans-serif;
+  font-size: clamp(15px, 1.5vw, 23px);
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+
+  white-space: nowrap;
+  user-select: none;
+  cursor: default;
+
+  box-sizing: border-box;
+
+  transition:
+    background 120ms ease,
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+/* =====================================================
+   SPECIAL RECTANGULAR KEYS
+===================================================== */
+
+/* =====================================
+   ALL KEYS - ELLIPSE SHAPE
+===================================== */
+
+.keyboard-key {
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Backspace */
+.keyboard-row.row-1 .keyboard-key:last-child {
+  width: 100%;
+  max-width: none;
+  height: 64px;
+  aspect-ratio: auto;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(12px, 1.4vw, 20px);
+}
+
+/* Tab */
+.keyboard-row.row-2 .keyboard-key:first-child {
+  width: 100%;
+  max-width: none;
+  height: 64px;
+  aspect-ratio: auto;
+  border-radius: 50%;
+  justify-content: flex-start;
+  padding-left: 18px;
+}
+
+/* Caps Lock */
+.keyboard-row.row-3 .keyboard-key:first-child {
+  width: 100%;
+  max-width: none;
+  height: 64px;
+  aspect-ratio: auto;
+  border-radius: 50%;
+  justify-content: flex-start;
+  padding-left: 18px;
+}
+
+/* Enter */
+.keyboard-row.row-3 .keyboard-key:last-child {
+  width: 100%;
+  max-width: none;
+  height: 64px;
+  aspect-ratio: auto;
+  border-radius: 50%;
+  justify-content: center;
+}
+
+/* Left and right Shift */
+.keyboard-row.row-4 .keyboard-key:first-child,
+.keyboard-row.row-4 .keyboard-key:last-child {
+  width: 100%;
+  max-width: none;
+  height: 64px;
+  aspect-ratio: auto;
+  border-radius: 50%;
+  justify-content: center;
+}
+
+/* Bottom row modifiers */
+.keyboard-row.row-5 .keyboard-key {
+  width: 100%;
+  max-width: none;
+  height: 64px;
+  aspect-ratio: auto;
+  border-radius: 50%;
+  justify-content: center;
+}
+
+/* Spacebar */
+.keyboard-row.row-5 .keyboard-key:nth-child(3) {
+  width: 100%;
+  max-width: none;
+  height: 64px;
+  aspect-ratio: auto;
+  background: #236eb8 !important;
+  border-color: #236eb8;
+  border-radius: 50%;
+}
+
+/* =====================================================
+   KEY SYMBOLS
+===================================================== */
+
+.key-label-pair {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+
+  line-height: 1.1;
+}
+
+.key-label-pair span {
+  font-size: clamp(11px, 1.2vw, 17px);
+  font-weight: 400;
+}
+
+/* =====================================================
+   HOME ROW INDICATORS
+===================================================== */
+
+.home-indicator {
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+
+  width: 9px;
+  height: 9px;
+
+  transform: translateX(-50%);
+
+  background: #25213d;
+  border-radius: 50%;
+}
+
+/* =====================================================
+   KEYBOARD KEY STATES
+===================================================== */
+
+/* Next expected key */
+.keyboard-key.key-active {
+  outline: 3px solid rgba(86, 126, 209, 0.7);
+  outline-offset: 2px;
+  z-index: 2;
+}
+
+/* Pressed key */
+.keyboard-key.key-pressed {
+  color: #17243b !important;
+  background: #78b9e8 !important;
+  border-color: #4c91c7 !important;
+
+  transform: translateY(2px) scale(0.94);
+
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.2),
+    0 0 9px rgba(120, 185, 232, 0.5);
+
+  z-index: 4;
+}
+
+/* Incorrect key */
+.keyboard-key.key-incorrect {
+  color: #ffffff !important;
+  background: #e74747 !important;
+  border-color: #ffaaa5 !important;
+
+  animation: errorKeyBlink 600ms ease-in-out;
+  z-index: 5;
+}
+
+@keyframes errorKeyBlink {
+  0%, 100% {
+    box-shadow: none;
+  }
+
+  25%, 75% {
+    box-shadow: 0 0 13px rgba(240, 70, 70, 0.65);
+  }
+
+  50% {
+    box-shadow: 0 0 18px rgba(240, 70, 70, 0.9);
+  }
+}
+
+/* =====================================================
+   KEYBOARD STATISTICS
+===================================================== */
+
+.keyboard-stats {
+  width: min(100%, 1000px);
+  margin: 25px auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  color: var(--text-main);
+}
+
+.keyboard-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.keyboard-stats small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.keyboard-stats strong {
+  color: var(--accent);
+  font-family: monospace;
+  font-size: 20px;
+}
+
+.keyboard-stats .error-count {
+  color: var(--error);
+}
+
+/* =====================================================
+   TYPING COMPLETION
+===================================================== */
+
+.typing-complete {
+  width: fit-content;
+  margin: 22px auto;
+  padding: 13px 22px;
+
+  color: var(--accent);
+  background: var(--accent-soft);
+
+  border: 1px solid rgba(120, 178, 237, 0.25);
+  border-radius: var(--radius-md);
+
+  font-weight: 700;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 1000px) {
+  .virtual-keyboard {
+    padding: 10px;
+  }
+
+  .keyboard-key {
+    width: min(100%, 58px);
+    height: 56px;
+  }
+
+  .keyboard-row.row-1 .keyboard-key:last-child,
+  .keyboard-row.row-2 .keyboard-key:first-child,
+  .keyboard-row.row-3 .keyboard-key:first-child,
+  .keyboard-row.row-3 .keyboard-key:last-child,
+  .keyboard-row.row-4 .keyboard-key:first-child,
+  .keyboard-row.row-4 .keyboard-key:last-child,
+  .keyboard-row.row-5 .keyboard-key {
+    height: 56px;
+  }
+}
+
+@media (max-width: 768px) {
+  .virtual-keyboard {
+    padding: 8px;
+    border-radius: 14px;
+  }
+
+  .keyboard-layout {
+    min-width: 760px;
+  }
+
+  .keyboard-key {
+    width: min(100%, 52px);
+    height: 50px;
+    font-size: 15px;
+  }
+
+  .keyboard-row.row-1 .keyboard-key:last-child,
+  .keyboard-row.row-2 .keyboard-key:first-child,
+  .keyboard-row.row-3 .keyboard-key:first-child,
+  .keyboard-row.row-3 .keyboard-key:last-child,
+  .keyboard-row.row-4 .keyboard-key:first-child,
+  .keyboard-row.row-4 .keyboard-key:last-child,
+  .keyboard-row.row-5 .keyboard-key {
+    height: 50px;
+  }
+
+  .home-indicator {
+    width: 7px;
+    height: 7px;
+    bottom: 4px;
+  }
+
+  .typing-target {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .virtual-keyboard {
+    padding: 6px;
+  }
+
+  .keyboard-layout {
+    min-width: 760px;
+  }
+
+  .keyboard-key {
+    width: min(100%, 48px);
+    height: 46px;
+    font-size: 14px;
+  }
+
+  .keyboard-stats {
+    gap: 12px;
+  }
+
+  .keyboard-stats strong {
+    font-size: 17px;
+  }
+}
+
+/* 14. FOOTER */
+.footer {
+  width: 100%;
+  margin-top: auto;
+  padding: 16px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text-muted);
+  background: var(--bg-navbar);
+  border-top: 1px solid var(--border);
+  font-size: 10px;
+}
+
+/* 15. RESPONSIVE */
+@media (max-width: 900px) {
+  .lesson-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard,
+  .lessons,
+  .nextpages {
+    padding: 22px 18px;
+  }
+
+  .banner-container {
+    min-height: 210px;
+  }
+}
+
+@media (max-width: 768px) {
+  .Navbar {
+    justify-content: center;
+    padding: 9px 12px;
+  }
+
+  .levels,
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-links,
+  .dashboard-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .practice-page {
+    padding: 25px 14px 45px;
+  }
+
+  .practice-info {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .virtual-keyboard {
+    padding: 12px;
+  }
+
+  .keyboard-layout {
+    min-width: 650px;
+  }
+
+  .keyboard-key,
+  .keyboard-row.row-1 .keyboard-key,
+  .keyboard-row.row-2 .keyboard-key,
+  .keyboard-row.row-3 .keyboard-key,
+  .keyboard-row.row-4 .keyboard-key,
+  .keyboard-row.row-5 .keyboard-key {
+    height: 44px;
+    padding: 5px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 600px) {
+  .lesson-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-lesson-card {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .dashboard-lesson-content {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .dashboard-lesson-button {
+    margin-left: auto;
+  }
+
+  .practice-info {
+    grid-template-columns: 1fr;
+  }
+
+  .practice-keyboard-card,
+  .lesson-progress-card {
+    padding: 15px;
+  }
+
+  .practice-card-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .typing-target {
+    width: 100%;
+    font-size: 21px;
+    margin-bottom: 22px;
+  }
+
+  .keyboard-progress {
+    width: 100%;
+    margin-bottom: 25px;
+  }
+
+  .keyboard-stats {
+    justify-content: space-between;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .Navbar {
+    gap: 3px;
+    padding: 8px 5px;
+  }
+
+  .nav-link {
+    min-height: 34px;
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+
+  .dashboard,
+  .lessons,
+  .nextpages,
+  .lessons-page {
+    padding: 20px 12px;
+  }
+
+  .levels,
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .banner-container {
+    min-height: auto;
+    padding: 22px 16px;
+  }
+
+  .title-1,
+  .title-2 {
+    font-size: 29px;
+  }
+
+  .ban-content {
+    font-size: 11px;
+  }
+
+  .card-content {
+    font-size: 22px;
+  }
+
+  .quick-links,
+  .dashboard-links {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-filters {
+    gap: 6px;
+  }
+
+  .filter-btn {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .dashboard-lesson-button {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .keyboard-stats small {
+    font-size: 10px;
+  }
+
+  .keyboard-stats strong {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 320px) {
+  .levels,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .title-1,
+  .title-2 {
+    font-size: 25px;
+  }
+
+  .nav-link {
+    padding: 8px 5px;
+    font-size: 10px;
+  }
+
+  .card-content {
+    font-size: 20px;
+  }
+}
+
+/* =========================================
+   GAME STYLE LESSON PROGRESSION
+========================================= */
+
+.game-progress-card {
+  width: 100%;
+  margin-bottom: 28px;
+  padding: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.game-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.game-progress-top h2 {
+  margin: 5px 0 15px;
+  font-size: 18px;
+  color: var(--text-main);
+}
+
+.game-progress-icon {
+  font-size: 30px;
+}
+
+.game-progress-track {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  background: var(--bg-surface-3);
+  border-radius: 20px;
+}
+
+.game-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 20px;
+  transition: width 400ms ease;
+}
+
+.game-progress-card > p {
+  margin: 9px 0 0;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* Lesson card top section */
+.lesson-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lesson-level {
+  padding: 5px 9px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+/* Make cards consistent */
+.lesson-card {
+  min-height: 185px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lesson-card .lesson-info {
+  flex: 1;
+}
+
+.lesson-card .lesson-card-footer {
+  width: 100%;
+}
+
+/* Locked lesson */
+.lesson-card.lesson-locked {
+  position: relative;
+  color: var(--text-muted);
+  background: #15191e;
+  border-color: #292f36;
+  opacity: 0.58;
+  filter: grayscale(0.65);
+}
+
+.lesson-card.lesson-locked:hover {
+  opacity: 0.85;
+  filter: grayscale(0.2);
+  border-color: var(--error);
+  transform: none;
+}
+
+.lesson-locked .lesson-info h3 {
+  color: #898f95;
+}
+
+.lesson-locked .lesson-info p {
+  color: #656c72;
+}
+
+.lesson-locked .lesson-card-footer {
+  border-color: #292f36;
+}
+
+.lesson-locked .lesson-card-footer span {
+  color: var(--text-muted);
+}
+
+/* Unlocked lesson */
+.lesson-card:not(.lesson-locked):not(.lesson-completed) {
+  border-color: var(--border);
+}
+
+.lesson-card:not(.lesson-locked):not(.lesson-completed):hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 15px rgba(120, 178, 237, 0.08);
+}
+
+/* Completed lesson */
+.lesson-card.lesson-completed {
+  background: linear-gradient(145deg, #202a35, #0c1930);
+  border-color: var(--success);
+}
+
+.lesson-completed .lesson-level {
+  color: var(--success);
+  background: rgba(121, 169, 217, 0.12);
+}
+
+.lesson-completed .lesson-card-footer span {
+  color: var(--success);
+}
+
+/* Button reset */
+button.lesson-card {
+  font-family: inherit;
+  width: 100%;
+}
+
+/* =====================================
+   PRACTICE RESULTS
+===================================== */
+
+.practice-result-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.practice-result-actions button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #041326;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.practice-result-actions button:hover {
+  background: var(--accent-strong);
+}
+
+.lesson-complete-icon {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.lesson-complete small {
+  display: block;
+  margin-top: 5px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* =====================================
+   LIVE TYPING STATS
+===================================== */
+
+.typing-live-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.typing-live-stats > div {
+  padding: 13px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.typing-live-stats span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.typing-live-stats strong {
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.typing-start-message {
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 15px;
+}
+
+.typing-finished {
+  text-align: center;
+  padding: 20px;
+  color: var(--success);
+}
+
+@media (max-width: 650px) {
+  .typing-live-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =====================================
+   KEYBOARD FINGER COLORS
+===================================== */
+
+.keyboard-key {
+  background: var(--finger-color, #1a3a65);
+  color: #050b18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  transition: background 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.finger-leftPinky,
+.finger-rightPinky {
+  --finger-color: #8aa5c1;
+}
+
+.finger-leftRing,
+.finger-rightRing {
+  --finger-color: #b8bd45;
+}
+
+.finger-leftMiddle,
+.finger-rightMiddle {
+  --finger-color: #f2bd4d;
+}
+
+.finger-leftIndex,
+.finger-rightIndex {
+  --finger-color: #919eaa;
+}
+
+.finger-leftThumb,
+.finger-rightThumb,
+.finger-thumb {
+  --finger-color: #236eb8;
+}
+
+/* HOME ROW */
+.home-key {
+  box-shadow: inset 0 -3px rgba(0, 0, 0, 0.3);
+}
+
+/* NEXT KEY */
+.key-next {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+/* PRESSED KEY */
+.key-pressed {
+  background: #65a9ed !important;
+  color: white !important;
+  transform: translateY(2px);
+  box-shadow: 0 0 12px rgba(101, 169, 237, 0.5);
+}
+
+/* INCORRECT KEY */
+.key-incorrect {
+  background: #ef5350 !important;
+  color: white !important;
+  animation: keyboard-error 0.35s ease;
+  box-shadow: 0 0 15px rgba(239, 83, 80, 0.7);
+}
+
+@keyframes keyboard-error {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-3px);
+  }
+
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+/* KEY SYMBOLS */
+.key-symbols {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 4px 0;
+  font-size: 10px;
+}
+
+/* LIVE TIMER */
+.typing-live-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.typing-live-stats > div {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 5px;
+  text-align: center;
+}
+
+.typing-live-stats span {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.typing-live-stats strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 19px;
+  color: var(--accent);
+}
+
+@media (max-width: 650px) {
+  .typing-live-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.typing-text{
+  
+  font-size: 30px;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+/* =====================================
+   TYPED CHARACTERS
+===================================== */
+
+.typing-text-box {
+  padding: 25px;
+  margin: 20px 0;
+  background: var(--bg-surface, #0c1930);
+  border: 1px solid var(--border, rgba(91, 159, 226, 0.2));
+  border-radius: 12px;
+  font-size: 25px;
+  line-height: 2;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.typing-character {
+  color: var(--text-muted, #7893b4);
+  transition: color 0.15s ease;
+}
+
+.character-correct {
+  color: #49b4d7;
+}
+
+.character-error {
+  color: #f06a62;
+  background: rgba(240, 106, 98, 0.15);
+  border-radius: 3px;
+}
+
+.character-current {
+  color: #ffffff;
+  background: rgba(120, 178, 237, 0.2);
+  border-bottom: 3px solid #39a9ff;
+}
+
+/* =====================================
+   RESTRICT ERRORS SWITCH
+===================================== */
+
+.restrict-errors-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 20px;
+  margin: 20px 0;
+  background: var(--bg-surface, #0c1930);
+  border: 1px solid var(--border, rgba(91, 159, 226, 0.2));
+  border-radius: 12px;
+}
+
+.restrict-errors-control strong {
+  color: var(--text-main, #f2f5f8);
+  font-size: 15px;
+}
+
+.restrict-errors-control p {
+  margin: 5px 0 0;
+  color: var(--text-muted, #7893b4);
+  font-size: 13px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: #525960;
+  border-radius: 30px;
+  transition: 0.25s;
+}
+
+.switch-slider::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.25s;
+}
+
+.switch input:checked + .switch-slider {
+  background: #1687ed;
+}
+
+.switch input:checked + .switch-slider::before {
+  transform: translateX(22px);
+}
+
+/* =====================================
+   LESSON FINISHED
+===================================== */
+
+.typing-finished-message {
+  margin: 25px 0;
+  padding: 25px;
+  text-align: center;
+  background: var(--bg-surface, #0c1930);
+  border: 1px solid var(--border, rgba(91, 159, 226, 0.2));
+  border-radius: 12px;
+}
+
+.typing-finished-message h3 {
+  color: #39a9ff;
+  margin-bottom: 8px;
+}
+
+.typing-finished-message p {
+  color: var(--text-soft, #b8cce3);
+}
+
+/* Remove all keyboard gaps */
+
+.keyboard-layout {
+  gap: 0 !important;
+}
+
+.keyboard-row {
+  gap: 0 !important;
+}
+
+/* Remove borders that create visible spacing */
+.keyboard-key {
+  margin: 0;
+}
+
+/* Keep circular keys if desired */
+.keyboard-key {
+  border-radius: 50%;
+}
+
+/* Keep special keys rectangular */
+.keyboard-row.row-1 .keyboard-key:last-child,
+.keyboard-row.row-2 .keyboard-key:first-child,
+.keyboard-row.row-3 .keyboard-key:first-child,
+.keyboard-row.row-3 .keyboard-key:last-child,
+.keyboard-row.row-4 .keyboard-key:first-child,
+.keyboard-row.row-4 .keyboard-key:last-child,
+.keyboard-row.row-5 .keyboard-key {
+  border-radius: 8px;
+}
+
+/* =====================================
+   ELLIPSE SHAPE FOR ALL KEYBOARD KEYS
+===================================== */
+
+/* Normal letter and symbol keys */
+.keyboard-key {
+  width: 100% !important;
+  height: 64px !important;
+  max-width: none !important;
+  aspect-ratio: auto !important;
+  border-radius: 50% !important;
+  box-sizing: border-box;
+}
+
+/* Backspace */
+.keyboard-row.row-1 .keyboard-key:last-child {
+  border-radius: 50% !important;
+}
+
+/* Tab */
+.keyboard-row.row-2 .keyboard-key:first-child {
+  border-radius: 50% !important;
+}
+
+/* Caps Lock */
+.keyboard-row.row-3 .keyboard-key:first-child {
+  border-radius: 50% !important;
+}
+
+/* Enter */
+.keyboard-row.row-3 .keyboard-key:last-child {
+  border-radius: 50% !important;
+}
+
+/* Shift keys */
+.keyboard-row.row-4 .keyboard-key:first-child,
+.keyboard-row.row-4 .keyboard-key:last-child {
+  border-radius: 50% !important;
+}
+
+/* Bottom row */
+.keyboard-row.row-5 .keyboard-key {
+  border-radius: 50% !important;
+}
+
+/* Spacebar */
+.keyboard-row.row-5 .keyboard-key:nth-child(3) {
+  border-radius: 40% !important;
+}
+
+
+/* =====================================
+   TESTS PAGE
+===================================== */
+
+/* =====================================
+   TESTS PAGE - HACKER BLUE THEME
+===================================== */
+
+.tests-page {
+  width: 90%;
+  max-width: 1200px;
+  margin: 35px auto;
+}
+
+.tests-header {
+  margin-bottom: 30px;
+}
+
+.tests-header h1 {
+  font-size: 32px;
+  color: #1c3045;
+  margin-bottom: 8px;
+}
+
+.tests-header p {
+  color: #55687b;
+}
+
+/* Main cards */
+.test-settings,
+.generated-test,
+.test-empty {
+  background: #f4f5e9;
+  border: 1px solid #c5d3e1;
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(30, 54, 78, 0.07);
+}
+
+/* Settings layout */
+.test-settings {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.test-setting {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 160px;
+}
+
+.test-setting label {
+  font-weight: 600;
+  color: #2a3f55;
+}
+
+.test-setting select {
+  padding: 12px;
+  border: 1px solid #9aafc4;
+  border-radius: 8px;
+  background: #fafbf3;
+  color: #27394b;
+  font-size: 15px;
+  outline: none;
+}
+
+.test-setting select:focus {
+  border-color: #3c6084;
+  box-shadow: 0 0 0 3px rgba(60, 96, 132, 0.13);
+}
+
+/* Buttons */
+.generate-test-btn,
+.start-test-btn {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #365779;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.generate-test-btn:hover,
+.start-test-btn:hover {
+  background: #253f5a;
+  transform: translateY(-2px);
+}
+
+/* Generated test header */
+.generated-test-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.test-difficulty {
+  text-transform: uppercase;
+  color: #3c6084;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.generated-test-header h2 {
+  margin: 8px 0;
+  color: #1c3045;
+}
+
+.test-duration {
+  background: #c9d8e8;
+  color: #2c4865;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* Requirements */
+.test-requirements {
+  display: flex;
+  gap: 35px;
+  margin: 25px 0;
+}
+
+.test-requirements div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.test-requirements strong {
+  font-size: 24px;
+  color: #365779;
+}
+
+.test-requirements span {
+  color: #55687b;
+  font-size: 13px;
+}
+
+/* Passage */
+.test-passage {
+  padding: 20px;
+  background: #dae3ed;
+  border: 1px solid #bacbdd;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  line-height: 1.9;
+  font-size: 17px;
+  color: #2a3f55;
+}
+
+/* Start button */
+.start-test-btn {
+  width: 100%;
+}
+
+/* Empty state */
+.test-empty {
+  text-align: center;
+  padding: 55px 20px;
+  background: #f0f2e3;
+}
+
+.test-empty-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.test-empty h2 {
+  color: #1c3045;
+  margin-bottom: 10px;
+}
+
+.test-empty p {
+  color: #55687b;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .test-settings {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .test-requirements {
+    gap: 20px;
+  }
+
+  .generated-test-header {
+    align-items: flex-start;
+  }
+}
+
+/* =========================================
+   RUNNING TEST
+========================================= */
+
+.running-test {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.running-test-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.running-test-header h2 {
+  color: #429bf4;
+  margin: 10px 0;
+}
+
+.running-test-header p {
+  color: #686e75;
+}
+
+.practice-keyboard-card {
+  margin-top: 25px;
+}
+
+/* =========================================
+   TEST RESULTS
+========================================= */
+
+.test-result-card {
+  background: white;
+  padding: 35px;
+  border-radius: 16px;
+  max-width: 850px;
+  margin: 30px auto;
+  text-align: center;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.test-result-icon {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.test-result-card h2 {
+  color: #429bf4;
+  margin: 12px 0;
+}
+
+.test-result-card > p {
+  color: #686e75;
+  line-height: 1.6;
+}
+
+/* =========================================
+   RESULT STATISTICS
+========================================= */
+
+.test-result-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.test-result-stats > div {
+  background: #f4f6f7;
+  padding: 20px 10px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.test-result-stats span {
+  color: #686e75;
+  font-size: 13px;
+}
+
+.test-result-stats strong {
+  font-size: 25px;
+  color: #429bf4;
+}
+
+.test-result-stats small {
+  color: #686e75;
+}
+
+/* =========================================
+   RESULT REQUIREMENTS
+========================================= */
+
+.test-result-requirements {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: left;
+  margin-bottom: 25px;
+}
+
+.test-result-requirements h3 {
+  color: #429bf4;
+  margin-bottom: 15px;
+}
+
+.test-result-requirements p {
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.requirement-passed {
+  color: #19528c;
+}
+
+.requirement-failed {
+  color: #d93636;
+}
+
+/* =========================================
+   RESULT ACTIONS
+========================================= */
+
+.test-result-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.test-result-actions button {
+  border: none;
+  border-radius: 8px;
+  padding: 13px 22px;
+  cursor: pointer;
+  background: #429bf4;
+  color: white;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.test-result-actions button:hover {
+  background: #2c4e71;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+  .test-result-card {
+    padding: 20px;
+  }
+
+  .test-result-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .running-test-header {
+    align-items: flex-start;
+  }
+
+  .test-result-actions {
+    flex-direction: column;
+  }
+
+  .test-result-actions button {
+    width: 100%;
+  }
+}
+
+/* =====================================
+   ACTIVE TEST HEADER
+===================================== */
+
+.active-test {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.active-test-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 22px;
+  padding: 20px 24px;
+  background: #ffffff;
+  border: 1px solid #e0e4e9;
+  border-radius: 12px;
+}
+
+.active-test-header h2 {
+  margin: 0 0 6px;
+  color: #429bf4;
+  font-size: 23px;
+}
+
+.active-test-header p {
+  margin: 0;
+  color: #686e75;
+  font-size: 14px;
+}
+
+/* =====================================
+   EXIT TEST BUTTON
+===================================== */
+
+.active-test-header button {
+  padding: 10px 20px;
+  border: 1px solid #e2a1a1;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #c0392b;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.active-test-header button:hover {
+  background: #c0392b;
+  color: #ffffff;
+  border-color: #c0392b;
+  transform: translateY(-1px);
+}
+
+.active-test-header button:active {
+  transform: scale(0.97);
+}
+
+/* =====================================
+   RESTRICT ERRORS OPTION
+===================================== */
+
+.restrict-errors-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 22px;
+  padding: 13px 18px;
+  background: #ffffff;
+  border: 1px solid #dce2e8;
+  border-radius: 10px;
+  color: #293a4b;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.restrict-errors-option:hover {
+  border-color: #2e79c5;
+  background: #f5f8fb;
+}
+
+.restrict-errors-option input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #39a9ff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.restrict-errors-option:has(input:checked) {
+  background: #eff4f9;
+  border-color: #2e79c5;
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+  .active-test-header {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .active-test-header h2 {
+    font-size: 19px;
+  }
+
+  .active-test-header button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .restrict-errors-option {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 13px;
+    padding: 12px;
+  }
+}
+
+/* Incorrect key */
+
+.keyboard-key.key-incorrect {
+  background: #e53935 !important;
+  color: #ffffff !important;
+  border-color: #b71c1c !important;
+  box-shadow: 0 0 12px rgba(229, 57, 53, 0.65);
+  animation: keyErrorBlink 0.4s ease;
+  z-index: 2;
+}
+
+@keyframes keyErrorBlink {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Correctly pressed key */
+
+.keyboard-key.key-pressed {
+  transform: translateY(3px);
+  filter: brightness(0.85);
+}
+
+/* Expected next key */
+
+.keyboard-key.key-next {
+  outline: 3px solid #2e79c5;
+  outline-offset: 2px;
+}
+
+
+/* =====================================
+   TYPING TEXT
+===================================== */
+
+.typing-character {
+  position: relative;
+  border-radius: 3px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* Correct character */
+
+.typing-character.character-correct {
+  color: #23578b;
+  
+}
+
+/* Incorrect character - permanent */
+
+.typing-character.character-error {
+  color: #e11111 !important;
+  border-radius: 3px;
+  padding: 2px 1px;
+}
+
+/* Current character */
+
+.typing-character.character-current {
+  border-bottom: 3px solid #39a9ff;
+}
+
+/* =====================================
+   VIRTUAL KEYBOARD ERROR
+===================================== */
+
+.keyboard-key.key-incorrect {
+ 
+  color: #f61616 !important;
+  animation: keyErrorBlink 0.4s ease;
+  z-index: 2;
+}
+
+@keyframes keyErrorBlink {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Pressed key */
+
+.keyboard-key.key-pressed {
+  transform: translateY(3px);
+  filter: brightness(0.85);
+}
+
+/* Expected key */
+
+.keyboard-key.key-next {
+  outline: 3px solid #2e79c5;
+  outline-offset: 2px;
+}
+
+/* =========================================
+   WEAK KEY DETECTION PAGE
+========================================= */
+
+.weak-page {
+  width: 90%;
+  max-width: 1250px;
+  margin: 35px auto 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.weak-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.weak-label {
+  color: #27619c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.weak-header h1 {
+  font-size: 34px;
+  color: #429bf4;
+  margin: 8px 0;
+}
+
+.weak-header p {
+  color: #717880;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.weak-card {
+  background: #ffffff;
+  border: 1px solid #e5e9ec;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(20, 40, 60, 0.04);
+}
+
+.weak-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.weak-card-heading h2 {
+  color: #429bf4;
+  font-size: 22px;
+  margin: 0 0 7px;
+}
+
+.weak-card-heading p {
+  color: #757a80;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.weak-duration {
+  background: rgba(17, 43, 77, 0.8);
+  color: #25578a;
+  padding: 9px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =========================================
+   STEPS
+========================================= */
+
+.weak-steps {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.weak-step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: 25px;
+  background: rgba(17, 43, 77, 0.8);
+  color: #717880;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.weak-step span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #dce0e5;
+  color: #505a65;
+}
+
+.weak-step.active {
+  background: #e4edf6;
+  color: #21568b;
+}
+
+.weak-step.active span {
+  background: #2d71b6;
+  color: white;
+}
+
+/* =========================================
+   ASSESSMENT INFORMATION
+========================================= */
+
+.assessment-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.assessment-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 17px;
+  background: #f5f6f8;
+  border-radius: 10px;
+}
+
+.assessment-info strong {
+  font-size: 21px;
+  color: #23578c;
+}
+
+.assessment-info span {
+  color: #747a80;
+  font-size: 12px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.weak-primary-button,
+.weak-secondary-button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.weak-primary-button {
+  background: #39a9ff;
+  color: white;
+}
+
+.weak-primary-button:hover {
+  background: #184a7d;
+  transform: translateY(-1px);
+}
+
+.weak-primary-button:disabled {
+  background: #a9b0b8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.weak-secondary-button {
+  background: #edf1f5;
+  color: #275482;
+  border: 1px solid #d9e1e9;
+}
+
+.weak-secondary-button:hover {
+  background: #dfe8f0;
+}
+
+/* =========================================
+   WEAK KEY RESULTS
+========================================= */
+
+.weak-result-box {
+  background: #fff8f5;
+  border: 1px solid #f3e2dc;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.weak-result-box h3 {
+  color: #54372e;
+  margin: 0 0 18px;
+  font-size: 17px;
+}
+
+.weak-result-box p {
+  color: #806b63;
+  font-size: 14px;
+}
+
+.weak-letter-list {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.weak-letter-item {
+  min-width: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 15px;
+  background: white;
+  border: 1px solid #f0d9d1;
+  border-radius: 10px;
+}
+
+.weak-letter-item strong {
+  font-size: 30px;
+  color: #dc463b;
+}
+
+.weak-letter-item span {
+  color: #a34539;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.weak-letter-item small {
+  color: #8b7770;
+  font-size: 11px;
+}
+
+/* =========================================
+   ALPHABET STATISTICS
+========================================= */
+
+.alphabet-stats {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.alphabet-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: #f5f6f8;
+  border-radius: 9px;
+  padding: 13px 5px;
+}
+
+.alphabet-stat strong {
+  color: #23374b;
+  font-size: 22px;
+}
+
+.alphabet-stat span {
+  color: #295e94;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.alphabet-stat small {
+  color: #858b90;
+  font-size: 10px;
+}
+
+/* =========================================
+   ALL KEYS A-Z
+========================================= */
+
+.all-keys-grid {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.all-key-button {
+  min-width: 0;
+  min-height: 75px;
+  border: 1px solid #e1e5ea;
+  border-radius: 9px;
+  background: #f7f8fa;
+  color: #f3f4f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.all-key-button strong {
+  font-size: 23px;
+}
+
+.all-key-button small {
+  font-size: 10px;
+  color: #828990;
+}
+
+.all-key-button:hover {
+  background: rgba(57, 169, 255, 0.16);
+  border-color: #487fb7;
+  transform: translateY(-3px);
+}
+
+.all-key-button.weak-key-button {
+  background: #fff0ed;
+  border-color: #f0c9c0;
+}
+
+.all-key-button.weak-key-button strong {
+  color: #d94a3d;
+}
+
+.all-key-button.selected-key-button {
+  background: #d9e6f3;
+  border: 2px solid #2e6caa;
+}
+
+/* =========================================
+   SAVED PROGRESS
+========================================= */
+
+.saved-weak-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.saved-weak-section h2 {
+  color: #429bf4;
+  font-size: 19px;
+  margin: 0 0 7px;
+}
+
+.saved-weak-section p {
+  color: #757a80;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .all-keys-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .alphabet-stats {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .weak-page {
+    width: 94%;
+    margin-top: 20px;
+  }
+
+  .weak-header h1 {
+    font-size: 27px;
+  }
+
+  .weak-card {
+    padding: 17px;
+  }
+
+  .weak-card-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .assessment-info {
+    grid-template-columns: 1fr;
+  }
+
+  .all-keys-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .alphabet-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .saved-weak-section {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+.typing-text-box {
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.typing-character {
+  display: inline-block;
+}
+
+.typing-character.character-current {
+  background: rgba(57, 169, 255, 0.22);
+  border-bottom: 3px solid #39a9ff;
+  border-radius: 3px;
+}
+
+/* =====================================
+   SEQUENTIAL WEAK KEY PRACTICE
+===================================== */
+
+.weak-practice-progress {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0 10px;
+}
+
+.weak-practice-letter {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: rgba(17, 43, 77, 0.8);
+  color: #717880;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.weak-practice-letter.active {
+  background: #39a9ff;
+  color: white;
+  box-shadow: 0 0 0 4px rgba(57, 169, 255, 0.2);
+}
+
+.weak-practice-letter.completed {
+  background: rgba(57, 169, 255, 0.2);
+  color: #1687ed;
+}
+
+.weak-practice-count {
+  color: #717880;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.weak-current-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 75px;
+  height: 75px;
+  margin: 20px auto;
+  border-radius: 15px;
+  background: rgba(57, 169, 255, 0.16);
+  color: #39a9ff;
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.weak-practice-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+/* =====================================
+   PRACTICE COMPLETION
+===================================== */
+
+.practice-complete {
+  text-align: center;
+  padding: 40px 25px;
+}
+
+.practice-complete-icon {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: rgba(57, 169, 255, 0.16);
+  color: #39a9ff;
+  font-size: 35px;
+  font-weight: 800;
+}
+
+.practice-complete h2 {
+  color: #429bf4;
+  margin-bottom: 10px;
+}
+
+.practice-complete > p {
+  color: #717880;
+  margin-bottom: 25px;
+}
+
+.weak-completed-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.weak-completed-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 80px;
+  padding: 15px;
+  background: rgba(17, 43, 77, 0.8);
+  border-radius: 10px;
+}
+
+.weak-completed-item strong {
+  font-size: 25px;
+  color: #39a9ff;
+}
+
+.weak-completed-item span {
+  font-size: 11px;
+  color: #476686;
+}
+
+@media (max-width: 600px) {
+  .weak-practice-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .weak-practice-controls button {
+    width: 100%;
+  }
+}
+
+
+
+/* =========================================================
+   HACKER BLUE / GLASSMORPHIC OVERRIDES
+   Keeps existing React class names and page layouts intact.
+========================================================= */
+
+:root {
+  --glass-bg: rgba(10, 25, 49, 0.62);
+  --glass-bg-strong: rgba(9, 22, 44, 0.82);
+  --glass-border: rgba(105, 184, 255, 0.2);
+  --glass-highlight: rgba(112, 195, 255, 0.11);
+  --blue-glow: 0 0 28px rgba(31, 145, 255, 0.13);
+}
+
+body {
+  color: var(--text-main);
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(0, 111, 255, 0.17), transparent 34%),
+    radial-gradient(ellipse at 88% 22%, rgba(0, 210, 255, 0.09), transparent 30%),
+    radial-gradient(ellipse at 50% 100%, rgba(20, 77, 160, 0.16), transparent 42%),
+    #050b18;
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.2;
+  background-image:
+    linear-gradient(rgba(69, 153, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(69, 153, 255, 0.06) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.Navbar {
+  background: rgba(4, 11, 25, 0.78);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.nav-link {
+  border: 1px solid transparent;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #8bd0ff;
+  background: rgba(35, 139, 255, 0.13);
+  border-color: rgba(57, 169, 255, 0.22);
+  box-shadow: 0 0 18px rgba(57, 169, 255, 0.09);
+}
+
+.banner-container,
+.card-container,
+.dashboard-lesson-card,
+.quick-card,
+.practice-info > div,
+.practice-instructions,
+.practice-keyboard-card,
+.lesson-progress-card,
+.game-progress-card,
+.lesson-card,
+.lesson-container,
+.typing-text-box,
+.restrict-errors-control,
+.weak-card,
+.weak-result-box,
+.alphabet-stat,
+.all-key-button,
+.saved-weak-section,
+.practice-complete,
+.weak-completed-item,
+.test-settings,
+.generated-test,
+.test-empty,
+.active-test-header,
+.test-result-card,
+.settings-card,
+.setting-section,
+.weak-current-letter {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-card), var(--blue-glow);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.banner-container {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(115deg, rgba(10, 45, 91, 0.88), rgba(8, 22, 45, 0.72)),
+    var(--glass-bg);
+  border-color: rgba(57, 169, 255, 0.34);
+}
+
+.banner-container::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: -90px;
+  top: -130px;
+  border: 1px solid rgba(92, 190, 255, 0.22);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 25px rgba(57, 169, 255, 0.035),
+    0 0 0 55px rgba(57, 169, 255, 0.025);
+  pointer-events: none;
+}
+
+.card-container:hover,
+.dashboard-lesson-card:hover,
+.quick-card:hover,
+.lesson-card:hover,
+.lesson-container:hover {
+  background: rgba(17, 42, 77, 0.78);
+  border-color: rgba(57, 169, 255, 0.58);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.28), 0 0 24px rgba(31, 145, 255, 0.15);
+}
+
+.section-label,
+.ban-top,
+.lesson-xp,
+.dashboard-lesson-level,
+.lesson-icon,
+.quick-card span {
+  color: #55b7ff;
+}
+
+.title-2,
+.practice-info strong,
+.keyboard-stats strong,
+.typing-live-stats strong,
+.card-content {
+  color: #68bdff;
+}
+
+.btn-learn,
+.practice-button,
+.lesson-complete button,
+.practice-empty button,
+.dashboard-lesson-button,
+.filter-btn.active,
+.practice-result-actions button {
+  color: #031426;
+  background: linear-gradient(135deg, #65c4ff, #1687ed);
+  border: 1px solid rgba(133, 210, 255, 0.65);
+  box-shadow: 0 5px 20px rgba(22, 135, 237, 0.22);
+}
+
+.btn-learn:hover,
+.practice-button:hover,
+.lesson-complete button:hover,
+.practice-empty button:hover,
+.dashboard-lesson-button:hover,
+.practice-result-actions button:hover {
+  color: #00101f;
+  background: linear-gradient(135deg, #9bdcff, #39a9ff);
+  box-shadow: 0 0 24px rgba(57, 169, 255, 0.35);
+}
+
+.btn-test,
+.back-to-lessons,
+.filter-btn {
+  color: var(--text-soft);
+  background: rgba(15, 36, 67, 0.62);
+  border: 1px solid var(--glass-border);
+}
+
+.btn-test:hover,
+.back-to-lessons:hover,
+.filter-btn:hover {
+  color: #8bd0ff;
+  border-color: var(--accent);
+  background: rgba(35, 139, 255, 0.13);
+}
+
+.lesson-level,
+.practice-status {
+  color: #7bcaff;
+  background: rgba(57, 169, 255, 0.13);
+  border: 1px solid rgba(57, 169, 255, 0.2);
+}
+
+.lesson-card-footer,
+.typing-text-box,
+.practice-card-heading {
+  border-color: var(--glass-border);
+}
+
+.progress-bar,
+.lesson-progress-track,
+.game-progress-track,
+.keyboard-progress {
+  background: rgba(80, 125, 175, 0.2);
+}
+
+.progress-fill,
+.lesson-progress-fill,
+.game-progress-fill,
+.keyboard-progress-fill {
+  background: linear-gradient(90deg, #1687ed, #55c2ff);
+  box-shadow: 0 0 12px rgba(57, 169, 255, 0.38);
+}
+
+.typing-text-box {
+  background: rgba(3, 12, 27, 0.78);
+  border-color: rgba(57, 169, 255, 0.25);
+  scrollbar-color: #258fe5 rgba(8, 22, 42, 0.8);
+}
+
+.typing-character.character-current,
+.current-character {
+  color: #ffffff;
+  background: rgba(57, 169, 255, 0.24);
+  border-bottom-color: #55baff;
+  box-shadow: 0 0 14px rgba(57, 169, 255, 0.2);
+}
+
+.typing-character.character-correct,
+.typed-character {
+  color: #4bb6d9;
+}
+
+.typing-character.character-error,
+.error-character {
+  color: #ff8293;
+  background: rgba(255, 74, 105, 0.18);
+}
+
+.keyboard-stats .error-count {
+  color: var(--error);
+}
+
+/* Keyboard casing and key colors */
+.virtual-keyboard {
+  background: rgba(7, 18, 37, 0.92);
+  border: 1px solid rgba(91, 169, 238, 0.28);
+  box-shadow: 0 15px 38px rgba(0, 0, 0, 0.35), inset 0 1px rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+}
+
+.keyboard-key {
+  --finger-color: #183d68;
+  color: #d9efff;
+  background: linear-gradient(145deg, #1b4778, #102c50);
+  border: 1px solid rgba(118, 190, 255, 0.25);
+  box-shadow: inset 0 -3px rgba(0, 0, 0, 0.22), 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.finger-leftPinky,
+.finger-rightPinky { --finger-color: #164b78; }
+.finger-leftRing,
+.finger-rightRing { --finger-color: #175b88; }
+.finger-leftMiddle,
+.finger-rightMiddle { --finger-color: #176b9a; }
+.finger-leftIndex,
+.finger-rightIndex { --finger-color: #1b79ad; }
+.finger-leftThumb,
+.finger-rightThumb,
+.finger-thumb { --finger-color: #145078; }
+
+.keyboard-key.key-active,
+.keyboard-key.key-next,
+.key-next {
+  outline: 2px solid #62c2ff;
+  outline-offset: 2px;
+  box-shadow: 0 0 17px rgba(57, 169, 255, 0.35);
+}
+
+.keyboard-key.key-pressed,
+.key-pressed {
+  color: #ffffff !important;
+  background: #1687ed !important;
+  border-color: #8bd0ff !important;
+  box-shadow: 0 0 20px rgba(57, 169, 255, 0.65);
+}
+
+.keyboard-key.key-incorrect,
+.key-incorrect {
+  color: #ffffff !important;
+  background: #e83f61 !important;
+  border-color: #ff9aaa !important;
+  box-shadow: 0 0 20px rgba(255, 70, 105, 0.6);
+}
+
+.home-indicator {
+  background: #9bdcff;
+}
+
+/* Weak-key analysis and alphabet practice */
+.weak-practice-letter {
+  color: #a9c7e6;
+  background: rgba(20, 47, 82, 0.82);
+  border: 1px solid var(--glass-border);
+}
+
+.weak-practice-letter.active,
+.all-key-button.active,
+.all-key-button.selected {
+  color: #ffffff;
+  background: linear-gradient(135deg, #1687ed, #35b6ff);
+  border-color: #83d1ff;
+  box-shadow: 0 0 20px rgba(57, 169, 255, 0.28);
+}
+
+.weak-practice-letter.completed,
+.weak-completed-item {
+  color: #67c0dd;
+  background: rgba(31, 108, 133, 0.16);
+  border-color: rgba(73, 180, 215, 0.28);
+}
+
+.weak-current-letter,
+.practice-complete-icon {
+  color: #8bd0ff;
+  background: rgba(57, 169, 255, 0.15);
+  border: 1px solid rgba(57, 169, 255, 0.25);
+  box-shadow: 0 0 25px rgba(57, 169, 255, 0.14);
+}
+
+.practice-complete h2,
+.weak-completed-item strong {
+  color: #68bdff;
+}
+
+/* Form controls */
+input,
+textarea,
+select {
+  color: var(--text-main);
+  background: rgba(4, 15, 32, 0.72);
+  border: 1px solid var(--glass-border);
+  border-radius: 9px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid rgba(57, 169, 255, 0.55);
+  outline-offset: 1px;
+  border-color: #39a9ff;
+  box-shadow: 0 0 16px rgba(57, 169, 255, 0.16);
+}
+
+button {
+  transition: var(--transition);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #8bd0ff;
+  outline-offset: 3px;
+}
+
+::selection {
+  color: #ffffff;
+  background: rgba(22, 135, 237, 0.65);
+}
+
+@media (max-width: 600px) {
+  .banner-container,
+  .practice-keyboard-card,
+  .lesson-progress-card,
+  .game-progress-card {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* =========================================================
+   HACKER MOTION + ANIMATED VIDEO-STYLE BACKGROUND
+   Appended overrides: keeps the existing layout and colors
+========================================================= */
+
+/* Animated background layers */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  background-color: #030916;
+  background-image:
+    radial-gradient(ellipse at 15% 20%, rgba(0, 111, 255, 0.19), transparent 38%),
+    radial-gradient(ellipse at 85% 75%, rgba(0, 211, 255, 0.12), transparent 35%),
+    linear-gradient(125deg, #030916 0%, #07152b 45%, #030916 100%);
+  background-size: 180% 180%;
+  animation: hacker-background-drift 24s ease-in-out infinite alternate;
+}
+
+/* Moving digital grid */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -60px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image:
+    linear-gradient(rgba(58, 155, 255, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58, 155, 255, 0.10) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(700px) rotateX(8deg);
+  transform-origin: center top;
+  animation: hacker-grid-drift 32s linear infinite;
+}
+
+/* Scanlines, moving light beams and ambient glow */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.42;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 3px,
+      rgba(87, 177, 255, 0.035) 4px,
+      transparent 5px
+    ),
+    linear-gradient(
+      115deg,
+      transparent 0%,
+      rgba(28, 139, 255, 0.00) 35%,
+      rgba(28, 139, 255, 0.10) 50%,
+      rgba(28, 139, 255, 0.00) 65%,
+      transparent 100%
+    );
+  background-size: 100% 7px, 220% 100%;
+  animation: hacker-scan 12s linear infinite;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* Background animation keyframes */
+@keyframes hacker-background-drift {
+  0% {
+    background-position: 0% 30%;
+  }
+  50% {
+    background-position: 100% 70%;
+  }
+  100% {
+    background-position: 20% 100%;
+  }
+}
+
+@keyframes hacker-grid-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 192px;
+  }
+}
+
+@keyframes hacker-scan {
+  0% {
+    background-position: 0 0, -120% 0;
+  }
+  100% {
+    background-position: 0 0, 120% 0;
+  }
+}
+
+/* Smooth, consistent interactions */
+a,
+button,
+input,
+textarea,
+select,
+[role="button"],
+.lesson-card,
+.card-container,
+.dashboard-lesson-card,
+.quick-card,
+.keyboard-key,
+.all-key-button,
+.filter-btn,
+.nav-link {
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 220ms ease;
+}
+
+/* Subtle neon lift on interactive cards */
+.lesson-card,
+.card-container,
+.dashboard-lesson-card,
+.quick-card,
+.test-settings,
+.generated-test,
+.test-result-card,
+.settings-card,
+.weak-card {
+  transform: translateZ(0);
+  will-change: transform, box-shadow;
+}
+
+.lesson-card:hover,
+.card-container:hover,
+.dashboard-lesson-card:hover,
+.quick-card:hover,
+.test-settings:hover,
+.generated-test:hover,
+.test-result-card:hover,
+.settings-card:hover,
+.weak-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(74, 177, 255, 0.58);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.32),
+    0 0 22px rgba(35, 147, 255, 0.14),
+    inset 0 1px rgba(190, 230, 255, 0.045);
+}
+
+/* Animated neon button sheen */
+button,
+.btn-learn,
+.practice-button,
+.dashboard-lesson-button {
+  position: relative;
+  overflow: hidden;
+}
+
+button::after,
+.btn-learn::after,
+.practice-button::after,
+.dashboard-lesson-button::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -75%;
+  width: 45%;
+  height: 220%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.20),
+    transparent
+  );
+  transform: rotate(22deg);
+  transition: left 650ms ease;
+}
+
+button:hover::after,
+.btn-learn:hover::after,
+.practice-button:hover::after,
+.dashboard-lesson-button:hover::after {
+  left: 135%;
+}
+
+/* Neon pulse for the active navigation item */
+.nav-link.active {
+  animation: hacker-nav-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes hacker-nav-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(57, 169, 255, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 17px rgba(57, 169, 255, 0.22);
+  }
+}
+
+/* Keyboard keys: responsive press and release feel */
+.keyboard-key {
+  transition:
+    transform 100ms ease,
+    background 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.keyboard-key:active,
+.keyboard-key.key-pressed,
+.key-pressed {
+  transform: translateY(2px) scale(0.97);
+}
+
+/* Typing cursor glow */
+.typing-character.character-current,
+.current-character {
+  animation: hacker-cursor-glow 1.35s ease-in-out infinite;
+}
+
+@keyframes hacker-cursor-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(57, 169, 255, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(57, 169, 255, 0.32);
+  }
+}
+
+/* Progress bar animated highlight */
+.progress-fill,
+.lesson-progress-fill,
+.game-progress-fill,
+.keyboard-progress-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill::after,
+.lesson-progress-fill::after,
+.game-progress-fill::after,
+.keyboard-progress-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.30) 50%,
+    transparent 75%
+  );
+  transform: translateX(-100%);
+  animation: hacker-progress-shine 2.8s ease-in-out infinite;
+}
+
+@keyframes hacker-progress-shine {
+  0%, 35% {
+    transform: translateX(-100%);
+  }
+  75%, 100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Smooth entrance for page content */
+.dashboard,
+.lessons,
+.practice-page,
+.tests-page,
+.settings-page,
+.weak-key-page,
+.weak-detection-page {
+  animation: hacker-page-enter 480ms ease both;
+}
+
+@keyframes hacker-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Avoid expensive hover animations on touch devices */
+@media (hover: none) {
+  .lesson-card:hover,
+  .card-container:hover,
+  .dashboard-lesson-card:hover,
+  .quick-card:hover,
+  .test-settings:hover,
+  .generated-test:hover,
+  .test-result-card:hover,
+  .settings-card:hover,
+  .weak-card:hover {
+    transform: none;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body,
+  body::before,
+  body::after,
+  .nav-link.active,
+  .typing-character.character-current,
+  .current-character,
+  .progress-fill::after,
+  .lesson-progress-fill::after,
+  .game-progress-fill::after,
+  .keyboard-progress-fill::after,
+  .dashboard,
+  .lessons,
+  .practice-page,
+  .tests-page,
+  .settings-page,
+  .weak-key-page,
+  .weak-detection-page {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================
+   SETTINGS PAGE
+========================================= */
+
+.settings-page {
+  width: 90%;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding-bottom: 40px;
+  animation: pageFadeIn 0.5s ease;
+}
+
+/* HEADER */
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.settings-eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.settings-header h1 {
+  color: var(--text-main);
+  font-size: clamp(30px, 4vw, 42px);
+  margin-bottom: 10px;
+}
+
+.settings-subtitle {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.settings-header-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  color: var(--accent);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 0 25px rgba(57, 169, 255, 0.12);
+}
+
+/* SECTIONS */
+
+.settings-section {
+  margin-bottom: 30px;
+}
+
+.settings-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.settings-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.settings-section-heading h2 {
+  color: var(--text-main);
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.settings-section-heading p {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* SETTINGS CARD */
+
+.settings-card {
+  padding: 5px 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.setting-option {
+  min-height: 85px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.setting-option:last-child {
+  border-bottom: none;
+}
+
+.setting-option-info {
+  flex: 1;
+}
+
+.setting-option-info h4 {
+  color: var(--text-main);
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.setting-option-info p {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* TOGGLE SWITCH */
+
+.setting-switch {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 48px;
+  height: 26px;
+}
+
+.setting-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.setting-slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: #263c55;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  transition: 0.3s ease;
+}
+
+.setting-slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  background: #a9bed4;
+  border-radius: 50%;
+  transition: 0.3s ease;
+}
+
+.setting-switch input:checked + .setting-slider {
+  background: var(--accent-strong);
+  box-shadow: 0 0 14px rgba(57, 169, 255, 0.35);
+}
+
+.setting-switch input:checked + .setting-slider::before {
+  transform: translateX(22px);
+  background: white;
+}
+
+.setting-switch input:focus-visible + .setting-slider {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* SELECT */
+
+.settings-select {
+  min-width: 130px;
+  padding: 10px 13px;
+  color: var(--text-main);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.settings-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.settings-select option {
+  background: #0a1931;
+  color: white;
+}
+
+/* ACTION BUTTONS */
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.settings-reset-button,
+.settings-save-button {
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.settings-reset-button {
+  color: var(--text-soft);
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.settings-reset-button:hover {
+  color: #ff7777;
+  border-color: #ff7777;
+  background: rgba(255, 80, 80, 0.08);
+}
+
+.settings-save-button {
+  color: white;
+  background: linear-gradient(135deg, #1687ed, #39a9ff);
+  border: 1px solid rgba(100, 190, 255, 0.4);
+  box-shadow: 0 5px 18px rgba(22, 135, 237, 0.2);
+}
+
+.settings-save-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(22, 135, 237, 0.35);
+}
+
+.settings-footer {
+  margin-top: 25px;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.settings-footer span {
+  color: #35d995;
+  margin-right: 6px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .settings-page {
+    width: 94%;
+    margin-top: 25px;
+  }
+
+  .settings-header-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 23px;
+  }
+
+  .settings-card {
+    padding: 5px 15px;
+  }
+
+  .setting-option {
+    gap: 12px;
+  }
+
+  .setting-option-info p {
+    max-width: 250px;
+  }
+
+  .settings-select {
+    min-width: 100px;
+    max-width: 115px;
+  }
+
+  .settings-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .settings-reset-button,
+  .settings-save-button {
+    width: 100%;
+  }
+}
+
+
+
+========================================
+FILE: D:\Projects\typii\src\components\Banner.jsx
+========================================
+import React from 'react'
+import "../styles.css";
+import { NavLink } from 'react-router-dom';
+
+const Banner = () => {
+  return (
+   <div className="banner-container">
+    <div className="ban-top"> Your Personal Typing Coach</div>
+    <div className="ban-heading"><div className="title-1">Build self.</div> <div className="title-2">keep Your accuracy</div> </div>
+    <div className="ban-content">oiergtlsbfosikunhcglmshurntlvxmkzxjyvblsnichuxnvlxuinhflcg,jkdmlkxglkcjgnl </div>
+    <div className="ban-footer">
+        <div className="ban-options">
+           <NavLink to="/lessons" className="btn-learn">
+  Continue Learning â†’
+</NavLink>
+            <NavLink to="/tests" className="btn-test">Take Test</NavLink>
+        </div>
+    </div>
+   </div>
+  )
+}
+
+export default Banner
+
+
+
+========================================
+FILE: D:\Projects\typii\src\components\card.jsx
+========================================
+
+import React from 'react';
+
+const Card = ({ title, value, description }) => {
+  return (
+    <div className="card-container">
+
+      <div className="card-header">
+        {title}
+      </div>
+
+      <div className="card-content">
+        {value}
+      </div>
+
+      <div className="card-footer">
+        {description}
+      </div>
+
+    </div>
+  );
+};
+
+export default Card;
+
+
+
+========================================
+FILE: D:\Projects\typii\src\components\LessonCard.jsx
+========================================
+import React from "react";
+
+const LessonCard = ({
+  lesson,
+  locked = false,
+  completed = false,
+  onClick,
+}) => {
+  return (
+    <button
+      type="button"
+      className={`lesson-card ${
+        locked ? "lesson-locked" : ""
+      } ${completed ? "lesson-completed" : ""}`}
+      onClick={onClick}
+    >
+      {/* TOP */}
+      <div className="lesson-card-top">
+        <div className="lesson-icon">
+          {locked ? "ðŸ”’" : completed ? "ðŸ†" : "ðŸ“–"}
+        </div>
+
+        <span className="lesson-level">
+          LEVEL {lesson.level}
+        </span>
+      </div>
+
+      {/* CONTENT */}
+      <div className="lesson-info">
+        <h3>{lesson.title}</h3>
+
+        <p>{lesson.description}</p>
+      </div>
+
+      {/* FOOTER */}
+      <div className="lesson-card-footer">
+        <span>
+          {completed
+            ? "âœ“ Completed"
+            : locked
+            ? "Complete previous level"
+            : "Start Lesson"}
+        </span>
+
+        <span className="lesson-arrow">
+          {completed ? "âœ“" : locked ? "ðŸ”’" : "â†’"}
+        </span>
+      </div>
+    </button>
+  );
+};
+
+export default LessonCard;
+
+
+========================================
+FILE: D:\Projects\typii\src\components\Navbar.jsx
+========================================
+
+import React from 'react';
+import { NavLink } from 'react-router-dom';
+import '../styles.css';
+
+const Navbar = () => {
+  const pages = [
+    'Dashboard',
+    'Lessons',
+    'Practice',
+    'Tests',
+    'weak-keys',
+    'Settings',
+
+  ];
+
+  return (
+    <nav className="Navbar">
+      {pages.map((page) => (
+        <NavLink
+          key={page}
+          to={`/${page.toLowerCase()}`}
+          className={({ isActive }) =>
+            isActive ? 'nav-link active' : 'nav-link'
+          }
+        >
+          {page}
+        </NavLink>
+      ))}
+    </nav>
+    
+  );
+};
+
+export default Navbar;
+
+
+
+========================================
+FILE: D:\Projects\typii\src\components\QuickLinks.jsx
+========================================
+import React from 'react'
+import { NavLink } from 'react-router-dom';
+
+const QuickLinks = ({link,emoji,title,desc}) => {
+  return (
+  <NavLink to={`/${link}`} className="quick-card">
+          <span>{emoji}</span>
+          <div>
+            <strong>{title}</strong>
+            <p> {desc}</p>
+          </div>
+        </NavLink>
+    
+  )
+}
+
+export default QuickLinks
+
+
+
+========================================
+FILE: D:\Projects\typii\src\components\Virtualkeyboard.jsx
+========================================
+
+import React, {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
+import {
+  keyboardRows,
+  fingerColors,
+} from "../data/KeyboardData";
+
+const VirtualKeyboard = ({
+  text = "",
+  duration = 60,
+
+  restrictErrors = false,
+  showFingerColors = true,
+  showText = true,
+  showStats = true,
+
+  minWpm = 30,
+  minAccuracy = 95,
+  onKeyCorrect,
+  onProgress,
+  onComplete,
+  onKeyError,
+}) => {
+  // =========================================
+  // STATES
+  // =========================================
+
+  const [index, setIndex] = useState(0);
+
+  const [typedStatus, setTypedStatus] = useState([]);
+
+  // Characters that have been typed incorrectly
+  const [mistakeIndexes, setMistakeIndexes] = useState([]);
+
+  const [pressedKey, setPressedKey] = useState("");
+  const [errorKey, setErrorKey] = useState("");
+
+  const [timeLeft, setTimeLeft] = useState(
+    Math.max(1, Number(duration) || 60)
+  );
+
+  const [started, setStarted] = useState(false);
+  const [finished, setFinished] = useState(false);
+
+  const [stats, setStats] = useState({
+    correct: 0,
+    errors: 0,
+    total: 0,
+  });
+
+  // =========================================
+  // REFS
+  // =========================================
+
+  const indexRef = useRef(0);
+
+  const statsRef = useRef({
+    correct: 0,
+    errors: 0,
+    total: 0,
+  });
+
+  const typedStatusRef = useRef([]);
+  const mistakeIndexesRef = useRef([]);
+
+  const startTimeRef = useRef(null);
+  const finishedRef = useRef(false);
+
+  const errorTimeoutRef = useRef(null);
+
+  const textRef = useRef(text);
+
+  const durationRef = useRef(
+    Math.max(1, Number(duration) || 60)
+  );
+
+  const restrictErrorsRef = useRef(restrictErrors);
+const currentCharacterRef = useRef(null);
+  const callbacksRef = useRef({
+    onProgress,
+    onComplete,
+    onKeyError,
+    onKeyCorrect,
+
+  });
+
+  // Keep latest props accessible to event listeners
+
+  textRef.current = text;
+  durationRef.current = Math.max(
+    1,
+    Number(duration) || 60
+  );
+
+  restrictErrorsRef.current = restrictErrors;
+
+  callbacksRef.current = {
+    onProgress,
+    onComplete,
+    onKeyError,
+    onKeyCorrect,
+
+  };
+
+  // =========================================
+  // HELPER FUNCTIONS
+  // =========================================
+
+  const getElapsedTime = () => {
+    if (!startTimeRef.current) return 0;
+
+    return Math.max(
+      0,
+      (Date.now() - startTimeRef.current) / 1000
+    );
+  };
+
+  // Find virtual keyboard key ID
+
+  const findKey = (character) => {
+    if (!character) return "";
+
+    const searchCharacter = character.toLowerCase();
+
+    for (const row of keyboardRows) {
+      for (const key of row) {
+        if (
+          typeof key.value === "string" &&
+          key.value.toLowerCase() === searchCharacter
+        ) {
+          return key.id;
+        }
+
+        if (
+          Array.isArray(key.label) &&
+          key.label.some(
+            (item) =>
+              String(item).toLowerCase() === searchCharacter
+          )
+        ) {
+          return key.id;
+        }
+
+        if (
+          typeof key.label === "string" &&
+          key.label.toLowerCase() === searchCharacter
+        ) {
+          return key.id;
+        }
+      }
+    }
+
+    return "";
+  };
+
+  // =========================================
+  // METRICS
+  // =========================================
+
+  const getMetrics = (currentStats) => {
+    const elapsedSeconds = getElapsedTime();
+
+    const accuracy =
+      currentStats.total > 0
+        ? Math.round(
+            (currentStats.correct / currentStats.total) * 100
+          )
+        : 100;
+
+    const wpm =
+      elapsedSeconds > 0
+        ? Math.round(
+            currentStats.correct / 5 / (elapsedSeconds / 60)
+          )
+        : 0;
+
+    return {
+      accuracy,
+      wpm,
+      elapsedTime: elapsedSeconds,
+    };
+  };
+
+  // =========================================
+  // UPDATE STATISTICS
+  // =========================================
+
+  const updateStats = (updatedStats) => {
+    statsRef.current = updatedStats;
+    setStats(updatedStats);
+  };
+
+  // =========================================
+  // SEND PROGRESS
+  // =========================================
+
+  const sendProgress = (currentStats) => {
+    const metrics = getMetrics(currentStats);
+
+    callbacksRef.current.onProgress?.({
+      ...currentStats,
+      ...metrics,
+    });
+  };
+
+  // =========================================
+  // FINISH TEST / LESSON
+  // =========================================
+
+  const finishLesson = useCallback(
+    (finalStats, completed) => {
+      if (finishedRef.current) return;
+
+      finishedRef.current = true;
+
+      setFinished(true);
+      setStarted(false);
+      setPressedKey("");
+      setErrorKey("");
+
+      if (errorTimeoutRef.current) {
+        clearTimeout(errorTimeoutRef.current);
+      }
+
+      const elapsedSeconds = getElapsedTime();
+
+      const accuracy =
+        finalStats.total > 0
+          ? Math.round(
+              (finalStats.correct / finalStats.total) * 100
+            )
+          : 100;
+
+      const wpm =
+        elapsedSeconds > 0
+          ? Math.round(
+              finalStats.correct / 5 / (elapsedSeconds / 60)
+            )
+          : 0;
+
+      const speedPassed = wpm >= minWpm;
+      const accuracyPassed = accuracy >= minAccuracy;
+      const completionPassed = completed === true;
+
+      const passed =
+        speedPassed &&
+        accuracyPassed &&
+        completionPassed;
+
+      const results = {
+        ...finalStats,
+
+        wpm,
+        accuracy,
+
+        elapsedTime:
+          Math.round(elapsedSeconds * 100) / 100,
+
+        timeLeft: Math.max(
+          0,
+          Math.ceil(durationRef.current - elapsedSeconds)
+        ),
+
+        completed,
+
+        speedPassed,
+        accuracyPassed,
+        completionPassed,
+
+        passed,
+        status: passed ? "PASSED" : "FAILED",
+      };
+
+      setTimeLeft(results.timeLeft);
+
+      callbacksRef.current.onProgress?.(results);
+      callbacksRef.current.onComplete?.(results);
+    },
+    [minWpm, minAccuracy]
+  );
+
+  // =========================================
+  // TIMER
+  // =========================================
+
+  useEffect(() => {
+    if (!started || finished) return;
+
+    const timer = setInterval(() => {
+      const elapsed = getElapsedTime();
+
+      const remaining = Math.max(
+        0,
+        Math.ceil(durationRef.current - elapsed)
+      );
+
+      setTimeLeft(remaining);
+
+      if (elapsed >= durationRef.current) {
+        finishLesson(statsRef.current, false);
+      }
+    }, 100);
+
+    return () => clearInterval(timer);
+  }, [started, finished, finishLesson]);
+
+  // =========================================
+  // KEY DOWN HANDLER
+  // =========================================
+
+  const handleKeyDown = useCallback(
+    (event) => {
+      if (finishedRef.current) return;
+
+      // Ignore repeated and special keys
+      if (
+        event.key.length !== 1 ||
+        event.repeat ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.metaKey
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+
+      const currentText = textRef.current;
+      const currentIndex = indexRef.current;
+
+      if (currentIndex >= currentText.length) return;
+
+      const actual = event.key;
+      const expected = currentText[currentIndex];
+
+      const actualKeyId = findKey(actual);
+
+      // Highlight pressed virtual key
+      setPressedKey(actualKeyId);
+
+      // Start timer on first keypress
+      if (!startTimeRef.current) {
+        startTimeRef.current = Date.now();
+        setStarted(true);
+      }
+
+      // =====================================
+      // CORRECT KEY
+      // =====================================
+
+      if (actual === expected) {
+        const updatedStats = {
+          ...statsRef.current,
+          correct: statsRef.current.correct + 1,
+          total: statsRef.current.total + 1,
+        };
+callbacksRef.current.onKeyCorrect?.({
+  expected,
+  actual,
+  index: currentIndex,
+});
+        updateStats(updatedStats);
+
+        const updatedStatus = [
+          ...typedStatusRef.current,
+          "correct",
+        ];
+
+        typedStatusRef.current = updatedStatus;
+        setTypedStatus(updatedStatus);
+
+        const nextIndex = currentIndex + 1;
+
+        indexRef.current = nextIndex;
+        setIndex(nextIndex);
+
+        // Clear temporary keyboard error highlight
+        setErrorKey("");
+
+        if (errorTimeoutRef.current) {
+          clearTimeout(errorTimeoutRef.current);
+        }
+
+        // IMPORTANT:
+        // Do not remove mistakeIndexes.
+        // Previously incorrect characters stay red.
+
+        sendProgress(updatedStats);
+
+        if (nextIndex >= currentText.length) {
+          finishLesson(updatedStats, true);
+        }
+
+        return;
+
+        
+      }
+
+      // =====================================
+      // INCORRECT KEY
+      // =====================================
+
+      const updatedStats = {
+        ...statsRef.current,
+        errors: statsRef.current.errors + 1,
+        total: statsRef.current.total + 1,
+      };
+
+      // Count error in BOTH modes
+      updateStats(updatedStats);
+
+      // =====================================
+      // PERMANENT TEXT ERROR
+      // =====================================
+
+      if (!mistakeIndexesRef.current.includes(currentIndex)) {
+        const updatedMistakes = [
+          ...mistakeIndexesRef.current,
+          currentIndex,
+        ];
+
+        mistakeIndexesRef.current = updatedMistakes;
+        setMistakeIndexes(updatedMistakes);
+      }
+
+      // =====================================
+      // TEMPORARY KEYBOARD ERROR
+      // =====================================
+
+      setErrorKey(actualKeyId);
+
+      callbacksRef.current.onKeyError?.({
+        expected,
+        actual,
+        index: currentIndex,
+      });
+
+      if (errorTimeoutRef.current) {
+        clearTimeout(errorTimeoutRef.current);
+      }
+
+      errorTimeoutRef.current = setTimeout(() => {
+        setErrorKey("");
+      }, 400);
+
+      sendProgress(updatedStats);
+
+      // =====================================
+      // RESTRICT ERRORS MODE
+      // =====================================
+
+      if (restrictErrorsRef.current) {
+        // Do not advance.
+        // The current character remains red.
+        return;
+      }
+
+      // =====================================
+      // NORMAL MODE
+      // =====================================
+
+      const updatedStatus = [
+        ...typedStatusRef.current,
+        "error",
+      ];
+
+      typedStatusRef.current = updatedStatus;
+      setTypedStatus(updatedStatus);
+
+      const nextIndex = currentIndex + 1;
+
+      indexRef.current = nextIndex;
+      setIndex(nextIndex);
+
+      if (nextIndex >= currentText.length) {
+        finishLesson(updatedStats, true);
+      }
+    },
+    [finishLesson]
+  );
+
+  // =========================================
+  // KEY UP HANDLER
+  // =========================================
+
+  const handleKeyUp = useCallback((event) => {
+    const releasedKeyId = findKey(event.key);
+
+    setPressedKey((current) => {
+      if (current === releasedKeyId) {
+        return "";
+      }
+
+      return current;
+    });
+  }, []);
+
+  // =========================================
+  // KEYBOARD EVENT LISTENERS
+  // =========================================
+
+  useEffect(() => {
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keyup", handleKeyUp);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keyup", handleKeyUp);
+
+      if (errorTimeoutRef.current) {
+        clearTimeout(errorTimeoutRef.current);
+      }
+    };
+  }, [handleKeyDown, handleKeyUp]);
+
+
+  //=========================================
+  useEffect(() => {
+  currentCharacterRef.current?.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest",
+    inline: "center",
+  });
+}, [index]);
+
+  // =========================================
+  // CURRENT METRICS
+  // =========================================
+
+  const accuracy =
+    stats.total > 0
+      ? Math.round(
+          (stats.correct / stats.total) * 100
+        )
+      : 100;
+
+  const elapsedSeconds = getElapsedTime();
+
+  const wpm =
+    elapsedSeconds > 0
+      ? Math.round(
+          stats.correct / 5 / (elapsedSeconds / 60)
+        )
+      : 0;
+
+  const nextKey = text[index]
+    ? findKey(text[index])
+    : "";
+
+  // =========================================
+  // JSX
+  // =========================================
+
+  return (
+    <div className="typing-practice-area">
+
+      {/* =====================================
+          LIVE STATISTICS
+      ===================================== */}
+
+      {showStats && (
+        <div className="typing-live-stats">
+
+          <div className="typing-stat">
+            <span>Time</span>
+            <strong>{timeLeft}s</strong>
+          </div>
+
+          <div className="typing-stat">
+            <span>WPM</span>
+            <strong>{wpm}</strong>
+          </div>
+
+          <div className="typing-stat">
+            <span>Accuracy</span>
+            <strong>{accuracy}%</strong>
+          </div>
+
+          <div className="typing-stat">
+            <span>Errors</span>
+            <strong>{stats.errors}</strong>
+          </div>
+
+        </div>
+      )}
+
+      {/* =====================================
+          PRACTICE TEXT
+      ===================================== */}
+
+      {showText && (
+        <div className="typing-text-box">
+  {text.split("").map((character, i) => {
+    let className = "typing-character";
+
+    if (mistakeIndexes.includes(i)) {
+      className += " character-error";
+    } else if (i < typedStatus.length) {
+      className +=
+        typedStatus[i] === "correct"
+          ? " character-correct"
+          : " character-error";
+    } else if (i === index && !finished) {
+      className += " character-current";
+    }
+
+    return (
+      <span
+        key={i}
+        ref={i === index ? currentCharacterRef : null}
+        className={className}
+      >
+        {character === " " ? "\u00A0" : character}
+      </span>
+    );
+  })}
+</div>      )}
+
+      {/* =====================================
+          FINISHED MESSAGE
+      ===================================== */}
+
+      {finished ? (
+        <div className="typing-finished-message">
+
+          <h3>
+            {index >= text.length
+              ? "Practice completed!"
+              : "Time is up!"}
+          </h3>
+
+          <p>
+            {index >= text.length
+              ? "You typed the entire practice text."
+              : "Your practice time has ended."}
+          </p>
+
+        </div>
+      ) : (
+
+        /* =====================================
+            VIRTUAL KEYBOARD
+        ===================================== */
+
+        <div className="virtual-keyboard">
+
+          {keyboardRows.map((row, rowIndex) => (
+
+            <div
+              className={`keyboard-row row-${rowIndex + 1}`}
+              key={rowIndex}
+            >
+
+              {row.map((key) => {
+                const isPressed = pressedKey === key.id;
+                const isError = errorKey === key.id;
+                const isNext = nextKey === key.id;
+
+                return (
+                  <div
+                    key={key.id}
+                    className={[
+                      "keyboard-key",
+                      `finger-${key.finger}`,
+                      key.home ? "home-key" : "",
+                      isPressed ? "key-pressed" : "",
+                      isError ? "key-incorrect" : "",
+                      isNext ? "key-next" : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+
+                    style={{
+                      gridColumn: `span ${key.span || 2}`,
+
+                      ...(showFingerColors
+                        ? {
+                            "--finger-color":
+                              fingerColors[key.finger],
+                          }
+                        : {}),
+                    }}
+                  >
+
+                    {Array.isArray(key.label) ? (
+                      <span className="key-symbols">
+                        <small>{key.label[0]}</small>
+                        <strong>{key.label[1]}</strong>
+                      </span>
+                    ) : (
+                      <span>{key.label}</span>
+                    )}
+
+                  </div>
+                );
+              })}
+
+            </div>
+          ))}
+
+        </div>
+      )}
+
+    </div>
+  );
+};
+
+export default VirtualKeyboard;
+
+
+
+========================================
+FILE: D:\Projects\typii\src\data\KeyboardData.js
+========================================
+
+/* =========================================
+   FINGER COLORS
+========================================= */
+
+export const fingerColors = {
+  leftPinky: "#9ac18a",
+  leftRing: "#b8bd45",
+  leftMiddle: "#f2bd4d",
+  leftIndex: "#91aaa0",
+
+  rightIndex: "#c8889e",
+  rightMiddle: "#c8889e",
+  rightRing: "#b8bd45",
+  rightPinky: "#9ac18a",
+
+  leftThumb: "#c96e5d",
+  rightThumb: "#c96e5d",
+  thumb: "#c96e5d",
+};
+
+/* =========================================
+   KEY HELPER
+========================================= */
+
+const key = (
+  id,
+  value,
+  label,
+  finger,
+  span = 2,
+  extra = {}
+) => ({
+  id,
+  value,
+  label,
+  finger,
+  span,
+  ...extra,
+});
+
+/* =========================================
+   KEYBOARD ROWS
+   30-COLUMN GRID
+========================================= */
+
+export const keyboardRows = [
+
+  // ========================================
+  // ROW 1 - NUMBER ROW
+  // ========================================
+
+  [
+    key("Backquote", "`", ["~", "`"], "leftPinky"),
+    key("Digit1", "1", ["!", "1"], "leftPinky"),
+    key("Digit2", "2", ["@", "2"], "leftRing"),
+    key("Digit3", "3", ["#", "3"], "leftMiddle"),
+    key("Digit4", "4", ["$", "4"], "leftIndex"),
+    key("Digit5", "5", ["%", "5"], "leftIndex"),
+    key("Digit6", "6", ["^", "6"], "rightIndex"),
+    key("Digit7", "7", ["&", "7"], "rightIndex"),
+    key("Digit8", "8", ["*", "8"], "rightMiddle"),
+    key("Digit9", "9", ["(", "9"], "rightRing"),
+    key("Digit0", "0", [")", "0"], "rightPinky"),
+    key("Minus", "-", ["_", "-"], "rightPinky"),
+    key("Equal", "=", ["+", "="], "rightPinky"),
+    key("Backspace", "Backspace", "Backspace", "rightPinky", 4),
+  ],
+
+  // ========================================
+  // ROW 2 - TOP ROW
+  // ========================================
+
+  [
+    key("Tab", "Tab", "Tab", "leftPinky", 4),
+    key("KeyQ", "q", "Q", "leftPinky"),
+    key("KeyW", "w", "W", "leftRing"),
+    key("KeyE", "e", "E", "leftMiddle"),
+    key("KeyR", "r", "R", "leftIndex"),
+    key("KeyT", "t", "T", "leftIndex"),
+    key("KeyY", "y", "Y", "rightIndex"),
+    key("KeyU", "u", "U", "rightIndex"),
+    key("KeyI", "i", "I", "rightMiddle"),
+    key("KeyO", "o", "O", "rightRing"),
+    key("KeyP", "p", "P", "rightPinky"),
+    key("BracketLeft", "[", ["{", "["], "rightPinky"),
+    key("BracketRight", "]", ["}", "]"], "rightPinky"),
+    key("Backslash", "\\", ["|", "\\"], "rightPinky", 2),
+  ],
+
+  // ========================================
+  // ROW 3 - HOME ROW
+  // ========================================
+
+  [
+    key("CapsLock", "CapsLock", "Caps Lock", "leftPinky", 5),
+
+    key("KeyA", "a", "A", "leftPinky", 2, {
+      home: true,
+    }),
+
+    key("KeyS", "s", "S", "leftRing", 2, {
+      home: true,
+    }),
+
+    key("KeyD", "d", "D", "leftMiddle", 2, {
+      home: true,
+    }),
+
+    key("KeyF", "f", "F", "leftIndex", 2, {
+      home: true,
+    }),
+
+    key("KeyG", "g", "G", "leftIndex"),
+
+    key("KeyH", "h", "H", "rightIndex"),
+
+    key("KeyJ", "j", "J", "rightIndex", 2, {
+      home: true,
+    }),
+
+    key("KeyK", "k", "K", "rightMiddle", 2, {
+      home: true,
+    }),
+
+    key("KeyL", "l", "L", "rightRing", 2, {
+      home: true,
+    }),
+
+    key("Semicolon", ";", [":", ";"], "rightPinky"),
+    key("Quote", "'", ['"', "'"], "rightPinky"),
+    key("Enter", "Enter", "Enter", "rightPinky", 5),
+  ],
+
+  // ========================================
+  // ROW 4 - BOTTOM ROW
+  // ========================================
+
+  [
+    key("ShiftLeft", "Shift", "Shift", "leftPinky", 5),
+    key("KeyZ", "z", "Z", "leftPinky"),
+    key("KeyX", "x", "X", "leftRing"),
+    key("KeyC", "c", "C", "leftMiddle"),
+    key("KeyV", "v", "V", "leftIndex"),
+    key("KeyB", "b", "B", "leftIndex"),
+    key("KeyN", "n", "N", "rightIndex"),
+    key("KeyM", "m", "M", "rightIndex"),
+    key("Comma", ",", ["<", ","], "rightMiddle"),
+    key("Period", ".", [">", "."], "rightRing"),
+    key("Slash", "/", ["?", "/"], "rightPinky"),
+    key("ShiftRight", "Shift", "Shift", "rightPinky", 5),
+  ],
+
+  // ========================================
+  // ROW 5 - SPACE AND MODIFIERS
+  // ========================================
+
+  [
+    key("ControlLeft", "Control", "Ctrl", "leftPinky", 4),
+    key("AltLeft", "Alt", "Alt", "leftThumb", 3),
+    key("Space", " ", "Space", "thumb", 16),
+    key("AltRight", "Alt", "Alt", "rightThumb", 3),
+    key("ControlRight", "Control", "Ctrl", "rightPinky", 4),
+  ],
+];
+
+
+
+========================================
+FILE: D:\Projects\typii\src\data\Lessons.js
+========================================
+
+/* ==========================================
+   TYPING CURRICULUM
+   Beginner to Expert
+========================================== */
+
+// Lesson filter categories
+export const categories = [
+  "All Lessons",
+  "Home Row",
+  "Top Row",
+  "Bottom Row",
+  "Words",
+  "Sentences",
+  "Punctuation",
+  "Numbers",
+  "Coding",
+  "Professional",
+];
+
+// ==========================================
+// DIFFICULTY SETTINGS
+// ==========================================
+
+export const difficultySettings = {
+  Beginner: {
+    duration: 60,
+    minAccuracy: 90,
+    xp: 40,
+  },
+
+  Elementary: {
+    duration: 60,
+    minAccuracy: 93,
+    xp: 60,
+  },
+
+  Intermediate: {
+    duration: 180,
+    minAccuracy: 95,
+    xp: 80,
+  },
+
+  Advanced: {
+    duration: 180,
+    minAccuracy: 96,
+    xp: 100,
+  },
+
+  Expert: {
+    duration: 300,
+    minAccuracy: 98,
+    xp: 150,
+  },
+};
+
+// ==========================================
+// LESSON DEFINITIONS
+// ==========================================
+
+const lessonDefinitions = [
+  // ----------------------------------------
+  // BEGINNER - LEVELS 1 TO 5
+  // ----------------------------------------
+
+  {
+    category: "Beginner",
+    lessons: [
+      {
+        id: 1,
+        title: "Home Row Foundation",
+        description: "Learn the F, J, D and K keys.",
+        type: "Home Row",
+        targetWpm: 5,
+        text: "asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf asdf ",
+      },
+      {
+        id: 2,
+        title: "Home Row Words",
+        description: "Practice simple home row words.",
+        type: "Words",
+        targetWpm: 10,
+        text: "ask dad fall glad flask salad lads hall shall dash flash",
+      },
+      {
+        id: 3,
+        title: "Top Row Introduction",
+        description: "Practice reaching the top row.",
+        type: "Top Row",
+        targetWpm: 15,
+        text: "we write tree quiet type power water your wire tower",
+      },
+      {
+        id: 4,
+        title: "Bottom Row Introduction",
+        description: "Learn the bottom row keys.",
+        type: "Bottom Row",
+        targetWpm: 20,
+        text: "zoo box mix van cab can man ban zero move zone",
+      },
+      {
+        id: 5,
+        title: "Basic Word Challenge",
+        description: "Combine all three keyboard rows.",
+        type: "Words",
+        targetWpm: 25,
+        text: "the quick brown fox jumps over the lazy dog and runs away",
+      },
+    ],
+  },
+
+  // ----------------------------------------
+  // ELEMENTARY - LEVELS 6 TO 10
+  // ----------------------------------------
+
+  {
+    category: "Elementary",
+    lessons: [
+      {
+        id: 6,
+        title: "Common Words",
+        description: "Improve speed with frequently used words.",
+        type: "Words",
+        targetWpm: 25,
+        text: "people work every day to learn new things and improve their skills",
+      },
+      {
+        id: 7,
+        title: "Short Sentences",
+        description: "Build rhythm while typing complete sentences.",
+        type: "Sentences",
+        targetWpm: 27,
+        text: "Practice every day to become a better typist. Accuracy is more important than speed.",
+      },
+      {
+        id: 8,
+        title: "Capital Letters",
+        description: "Practice capitalization and shift key usage.",
+        type: "Sentences",
+        targetWpm: 28,
+        text: "My name is John. I live in India. Today is a beautiful day.",
+      },
+      {
+        id: 9,
+        title: "Punctuation Practice",
+        description: "Type commas, periods, and question marks.",
+        type: "Punctuation",
+        targetWpm: 30,
+        text: "Hello, how are you? I am doing well. Thank you for asking!",
+      },
+      {
+        id: 10,
+        title: "Elementary Speed Test",
+        description: "Combine words and sentences in a timed challenge.",
+        type: "Sentences",
+        targetWpm: 30,
+        text: "Typing is a useful skill. Practice regularly, maintain accuracy, and gradually improve your speed.",
+      },
+    ],
+  },
+
+  // ----------------------------------------
+  // INTERMEDIATE - LEVELS 11 TO 15
+  // ----------------------------------------
+
+  {
+    category: "Intermediate",
+    lessons: [
+      {
+        id: 11,
+        title: "Long Sentences",
+        description: "Type longer sentences with consistent rhythm.",
+        type: "Sentences",
+        targetWpm: 35,
+        text: "Consistent practice helps you improve your typing speed and accuracy while reducing unnecessary mistakes.",
+      },
+      {
+        id: 12,
+        title: "Numbers and Dates",
+        description: "Practice numbers, dates, and common formats.",
+        type: "Numbers",
+        targetWpm: 35,
+        text: "The meeting is scheduled for 10:30 AM on 15 December 2026.",
+      },
+      {
+        id: 13,
+        title: "Symbols and Punctuation",
+        description: "Practice common symbols and punctuation.",
+        type: "Punctuation",
+        targetWpm: 37,
+        text: "Price: $25.50, discount: 10%, total: $22.95. Is this correct?",
+      },
+      {
+        id: 14,
+        title: "Paragraph Practice",
+        description: "Build endurance with complete paragraphs.",
+        type: "Sentences",
+        targetWpm: 38,
+        text: "Typing is an essential computer skill. It allows people to communicate faster, complete their work efficiently, and focus more on the ideas they want to express.",
+      },
+      {
+        id: 15,
+        title: "Intermediate Speed Test",
+        description: "Test your speed and accuracy over three minutes.",
+        type: "Sentences",
+        targetWpm: 40,
+        text: "Developing strong typing skills requires patience and regular practice. Focus on correct finger placement, maintain a comfortable posture, and avoid looking at the keyboard. As your accuracy improves, your typing speed will gradually increase.",
+      },
+    ],
+  },
+
+  // ----------------------------------------
+  // ADVANCED - LEVELS 16 TO 20
+  // ----------------------------------------
+
+  {
+    category: "Advanced",
+    lessons: [
+      {
+        id: 16,
+        title: "Advanced Vocabulary",
+        description: "Practice longer and more complex words.",
+        type: "Professional",
+        targetWpm: 45,
+        text: "Communication, responsibility, productivity, concentration, consistency, development, and professional achievement require dedication.",
+      },
+      {
+        id: 17,
+        title: "Technical Writing",
+        description: "Type technical and computer-related content.",
+        type: "Professional",
+        targetWpm: 48,
+        text: "Modern applications use databases, programming languages, APIs, and cloud infrastructure to deliver reliable services.",
+      },
+      {
+        id: 18,
+        title: "Numbers and Data",
+        description: "Practice data, percentages, and calculations.",
+        type: "Numbers",
+        targetWpm: 50,
+        text: "Revenue increased by 12.5%, from $40,000 to $45,000, during the first quarter of 2026.",
+      },
+      {
+        id: 19,
+        title: "Coding Fundamentals",
+        description: "Practice typing JavaScript code snippets.",
+        type: "Coding",
+        targetWpm: 52,
+        text: "const users = []; function addUser(name) { users.push(name); return users.length; }",
+      },
+      {
+        id: 20,
+        title: "Advanced Speed Test",
+        description: "Complete a challenging three-minute assessment.",
+        type: "Professional",
+        targetWpm: 55,
+        text: "Technology continues to transform the way people communicate, collaborate, and solve complex problems. Software developers create applications that help businesses automate processes, analyze information, and provide better services to their customers.",
+      },
+    ],
+  },
+
+  // ----------------------------------------
+  // EXPERT - LEVELS 21 TO 25
+  // ----------------------------------------
+
+  {
+    category: "Expert",
+    lessons: [
+      {
+        id: 21,
+        title: "Professional Communication",
+        description: "Practice formal business communication.",
+        type: "Professional",
+        targetWpm: 60,
+        text: "Dear team, please review the attached report and provide your feedback before the scheduled meeting. Your suggestions will help us finalize the project requirements.",
+      },
+      {
+        id: 22,
+        title: "Advanced Programming",
+        description: "Practice complex programming syntax.",
+        type: "Coding",
+        targetWpm: 65,
+        text: "const fetchUsers = async () => { try { const response = await fetch('/api/users'); return await response.json(); } catch (error) { console.error(error); } };",
+      },
+      {
+        id: 23,
+        title: "Technical Documentation",
+        description: "Practice professional technical paragraphs.",
+        type: "Professional",
+        targetWpm: 70,
+        text: "A scalable software architecture separates application responsibilities into reusable components. Proper error handling, validation, testing, and documentation help maintain reliability as the application grows.",
+      },
+      {
+        id: 24,
+        title: "Coding and Symbols",
+        description: "Type challenging code with punctuation and symbols.",
+        type: "Coding",
+        targetWpm: 75,
+        text: "const calculateTotal = (items) => items.reduce((sum, item) => sum + item.price * item.quantity, 0);",
+      },
+      {
+        id: 25,
+        title: "Expert Typing Championship",
+        description: "Complete the final five-minute professional typing test.",
+        type: "Professional",
+        targetWpm: 80,
+        text: "Professional typing requires a balance of speed, accuracy, consistency, and endurance. Skilled typists maintain proper finger placement while working with complex sentences, technical terminology, numbers, and punctuation. Regular practice improves muscle memory and reduces unnecessary movement. The ultimate goal is to communicate ideas efficiently without sacrificing accuracy or readability.",
+      },
+    ],
+  },
+];
+
+// ==========================================
+// GENERATE FINAL LESSON SECTIONS
+// ==========================================
+
+export const lessonSections = lessonDefinitions.map((section) => {
+  const settings = difficultySettings[section.category];
+
+  return {
+    category: section.category,
+
+    lessons: section.lessons.map((lesson) => ({
+      ...lesson,
+      duration: settings.duration,
+      minAccuracy: settings.minAccuracy,
+      targetWpm: lesson.targetWpm,
+      maxErrors: null,
+      xp: settings.xp,
+      practices: 1,
+      testType: "timed",
+    })),
+  };
+});
+
+// ==========================================
+// GENERATE PRACTICE TEXT DATA
+// Compatible with existing Practice.jsx
+// ==========================================
+
+export const practiceTexts = lessonDefinitions.flatMap((section) =>
+  section.lessons.map((lesson) => ({
+    lessonId: lesson.id,
+    exercises: [lesson.text],
+  }))
+);
+
+// ==========================================
+// HELPER: GET ALL LESSONS
+// ==========================================
+
+export const allLessons = lessonSections.flatMap(
+  (section) => section.lessons
+);
+
+// ==========================================
+// HELPER: GET LESSON BY ID
+// ==========================================
+
+export const getLessonById = (id) =>
+  allLessons.find((lesson) => lesson.id === Number(id));
+
+// ==========================================
+// HELPER: GET PRACTICE TEXT
+// ==========================================
+
+export const getPracticeText = (lessonId) =>
+  practiceTexts.find(
+    (item) => item.lessonId === Number(lessonId)
+  )?.exercises || [];
+
+
+
+========================================
+FILE: D:\Projects\typii\src\data\TestData.js
+========================================
+
+export const testCategories = [
+  {
+    id: "beginner",
+    name: "Beginner",
+    description: "Simple words and short sentences",
+    targetWpm: 15,
+    minAccuracy: 85,
+    passages: [
+      "the cat is on the mat. the dog is in the garden. i like to play with my friends.",
+      "my name is sam. i have a red bag. the bag is big and i take it to school.",
+      "the sun is bright today. birds fly in the sky. trees give us fresh air.",
+      "i like to read books. books help us learn new things. reading is a good habit.",
+      "the boy has a blue ball. he plays with his friends in the park every day."
+    ]
+  },
+  {
+    id: "intermediate",
+    name: "Intermediate",
+    description: "Longer sentences and punctuation",
+    targetWpm: 25,
+    minAccuracy: 90,
+    passages: [
+      "Learning a new skill takes time and patience. Practice every day, stay focused, and celebrate your progress.",
+      "Technology has changed the way we communicate, work, and learn. It helps people share information quickly.",
+      "A healthy lifestyle includes regular exercise, balanced meals, enough sleep, and positive daily habits.",
+      "Reading improves vocabulary, develops imagination, and helps us understand different ideas and perspectives.",
+      "Successful people build good habits. They set clear goals, manage their time, and keep moving forward."
+    ]
+  },
+  {
+    id: "advanced",
+    name: "Advanced",
+    description: "Complex sentences and challenging vocabulary",
+    targetWpm: 40,
+    minAccuracy: 95,
+    passages: [
+      "Programming requires logical thinking, creativity, and problem-solving skills. Developers continuously improve their knowledge through practice.",
+      "Artificial intelligence is transforming industries by automating repetitive tasks and helping people make informed decisions.",
+      "Consistency is more valuable than occasional perfection. Small improvements, repeated over time, can produce remarkable results.",
+      "Effective communication involves listening carefully, expressing ideas clearly, and understanding different points of view.",
+      "Modern applications combine performance, accessibility, security, and reliability to create meaningful user experiences."
+    ]
+  },
+  {
+    id: "expert",
+    name: "Expert",
+    description: "Technical text, numbers, and symbols",
+    targetWpm: 50,
+    minAccuracy: 97,
+    passages: [
+      "const calculateTotal = (price, quantity) => price * quantity; Always validate inputs before processing user data.",
+      "In JavaScript, use const for fixed references and let for variables that need reassignment. Avoid unnecessary global variables.",
+      "A reliable application should handle errors gracefully, validate user input, and provide meaningful feedback.",
+      "The equation 25 * 4 = 100 demonstrates multiplication. Accuracy matters when working with numbers and formulas.",
+      "Web development involves HTML, CSS, JavaScript, APIs, responsive layouts, and efficient state management."
+    ]
+  }
+];
+
+export const testDurations = [1, 3, 5];
+
+export const getRandomTest = (difficulty = "beginner", duration = 1) => {
+  const category = testCategories.find(
+    (item) => item.id === difficulty
+  );
+
+  if (!category) return null;
+
+  const randomIndex = Math.floor(
+    Math.random() * category.passages.length
+  );
+
+  return {
+    id: `${category.id}-${Date.now()}`,
+    title: `${category.name} ${duration}-Minute Test`,
+    difficulty: category.id,
+    duration,
+    targetWpm: category.targetWpm,
+    minAccuracy: category.minAccuracy,
+    text: category.passages[randomIndex]
+  };
+};
+
+export const getRandomTests = (count = 5) => {
+  const tests = [];
+
+  for (let i = 0; i < count; i++) {
+    const category =
+      testCategories[
+        Math.floor(Math.random() * testCategories.length)
+      ];
+
+    const passage =
+      category.passages[
+        Math.floor(Math.random() * category.passages.length)
+      ];
+
+    const duration =
+      testDurations[
+        Math.floor(Math.random() * testDurations.length)
+      ];
+
+    tests.push({
+      id: `${category.id}-${i}-${Date.now()}`,
+      title: `${category.name} Test ${i + 1}`,
+      difficulty: category.id,
+      duration,
+      targetWpm: category.targetWpm,
+      minAccuracy: category.minAccuracy,
+      text: passage
+    });
+  }
+
+  return tests;
+};
+
+
+
+========================================
+FILE: D:\Projects\typii\src\pages\Dashboard.jsx
+========================================
+
+import React from 'react';
+import { NavLink } from 'react-router-dom';
+
+import Card from '../components/card';
+import Banner from '../components/Banner';
+import '../styles.css';
+import QuickLinks from '../components/QuickLinks';
+
+const Dashboard = () => {
+  return (
+    <div className="dashboard">
+
+      {/* Hero Banner */}
+      <Banner />
+
+      {/* Statistics Cards */}
+      <section className="levels">
+
+        <Card
+          title="Current level"
+          value="1"
+          description="Every 250 XP unlocks a level"
+        />
+
+        <Card
+          title="Total XP"
+          value="35"
+          description="Earned through practice"
+        />
+
+        <Card
+          title="Lessons completed"
+          value="1/11"
+          description="Keep moving forward"
+        />
+
+        <Card
+          title="Daily goal"
+          value="35%"
+          description=" "
+        />
+
+      </section>
+
+      {/* Continue Learning */}
+      <section className="continue-section">
+
+        <div className="section-heading">
+          <p className="section-label">YOUR NEXT STEP</p>
+          <h2 className="section-title">
+            Pick up where you left off
+          </h2>
+        </div>
+
+       <div className="dashboard-lesson-card">
+
+  <div className="dashboard-lesson-icon">
+    ðŸ“–
+  </div>
+
+  <div className="dashboard-lesson-content">
+    <p className="dashboard-lesson-level">BEGINNER</p>
+
+    <h3 className="dashboard-lesson-title">
+      U, R, and K Keys
+    </h3>
+
+    <p className="dashboard-lesson-description">
+      Reach upward from home row without moving your hands.
+    </p>
+
+    <small className="dashboard-lesson-progress-text">
+      1 of 11 lessons complete
+    </small>
+
+    <div className="dashboard-lesson-progress-bar">
+      <div
+        className="dashboard-lesson-progress-fill"
+        style={{ width: "10%" }}
+      ></div>
+    </div>
+  </div>
+
+  <NavLink to="/lessons" className="dashboard-lesson-button">
+    Start lesson â†’
+  </NavLink>
+
+</div>
+
+      </section>
+
+      {/* Quick Navigation */}
+      <section className="quick-links">
+
+        <QuickLinks
+          link="tests"
+          emoji="âš¡"
+          title="Speed tests"
+          desc="Measure WPM and accuracy"
+        />
+
+        <QuickLinks
+          link="games"
+          emoji="ðŸŽ®"
+          title="Typing games"
+          desc="Practice with challenges"
+        />
+
+        <QuickLinks
+          link="progress"
+          emoji="ðŸ†"
+          title="Your progress"
+          desc="See ranks and problem keys"
+        />
+
+      </section>
+
+    </div>
+  );
+};
+
+export default Dashboard;
+
+
+
+========================================
+FILE: D:\Projects\typii\src\pages\Lessons.jsx
+========================================
+import React, { useState, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
+
+import LessonCard from "../components/LessonCard";
+import { categories, lessonSections } from "../data/Lessons";
+
+import "../styles.css";
+import "sweetalert2/dist/sweetalert2.min.css";
+
+const STORAGE_KEY = "typingGameProgress";
+
+const Lessons = () => {
+  const [activeCategory, setActiveCategory] = useState("All Lessons");
+  const navigate = useNavigate();
+
+  // Get all lessons in curriculum order
+  const allLessons = useMemo(
+    () => lessonSections.flatMap((section) => section.lessons),
+    []
+  );
+
+  // Load saved progress
+  const [completedLessons, setCompletedLessons] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      return saved?.completedLessonIds || [];
+    } catch {
+      return [];
+    }
+  });
+
+  // Check whether a lesson is unlocked
+  const isLessonUnlocked = (lessonIndex) => {
+    if (lessonIndex === 0) return true;
+
+    const previousLesson = allLessons[lessonIndex - 1];
+
+    return completedLessons.includes(previousLesson.id);
+  };
+
+  // Handle lesson click
+  const handleLessonClick = (lesson, locked) => {
+    if (locked) {
+      Swal.fire({
+        title: "Lesson Locked!",
+        text: "Complete the previous lesson to unlock this lesson.",
+        icon: "info",
+        confirmButtonText: "Got it",
+        confirmButtonColor: "#b9ed78",
+        background: "#1b271e",
+        color: "#f5f8f2",
+      });
+
+      return;
+    }
+
+    navigate("/practice", {
+      state: { lesson },
+    });
+  };
+
+  // Filter lessons by category
+  const filteredSections = lessonSections.map((section) => ({
+    ...section,
+    lessons: section.lessons.filter((lesson) => {
+      return (
+        activeCategory === "All Lessons" ||
+        lesson.type === activeCategory
+      );
+    }),
+  }));
+
+  return (
+    <div className="lessons-page">
+      <div className="lessons-container">
+
+        {/* HEADER */}
+        <div className="lessons-heading">
+          <span className="section-label">
+            YOUR TYPING ADVENTURE
+          </span>
+
+          <h1>Unlock your typing journey.</h1>
+
+          <p>
+            Complete each level to unlock the next challenge.
+            Improve your speed and accuracy as you progress.
+          </p>
+        </div>
+
+        {/* GAME PROGRESS */}
+        <div className="game-progress-card">
+          <div className="game-progress-top">
+            <div>
+              <span className="section-label">YOUR PROGRESS</span>
+              <h2>
+                {completedLessons.length} / {allLessons.length} Levels Completed
+              </h2>
+            </div>
+
+            <div className="game-progress-icon">ðŸ†</div>
+          </div>
+
+          <div className="game-progress-track">
+            <div
+              className="game-progress-fill"
+              style={{
+                width: `${
+                  allLessons.length
+                    ? (completedLessons.length / allLessons.length) * 100
+                    : 0
+                }%`,
+              }}
+            />
+          </div>
+
+          <p>
+            {allLessons.length - completedLessons.length} levels remaining
+          </p>
+        </div>
+
+        {/* CATEGORY FILTERS */}
+        <div className="lesson-filters">
+          {categories.map((category) => (
+            <button
+              key={category}
+              className={
+                activeCategory === category
+                  ? "filter-btn active"
+                  : "filter-btn"
+              }
+              onClick={() => setActiveCategory(category)}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+
+        {/* LESSON SECTIONS */}
+        {filteredSections.map((section) => {
+          if (section.lessons.length === 0) return null;
+
+          return (
+            <section
+              className="lesson-section"
+              key={section.category}
+            >
+              <span className="section-label">
+                {section.category.toUpperCase()}
+              </span>
+
+              <h2>{section.category}</h2>
+
+              <div className="lesson-grid">
+                {section.lessons.map((lesson) => {
+                  const lessonIndex = allLessons.findIndex(
+                    (item) => item.id === lesson.id
+                  );
+
+                  const unlocked = isLessonUnlocked(lessonIndex);
+                  const completed = completedLessons.includes(lesson.id);
+
+                  return (
+                    <LessonCard
+                      key={lesson.id}
+                      lesson={lesson}
+                      locked={!unlocked}
+                      completed={completed}
+                      onClick={() =>
+                        handleLessonClick(lesson, !unlocked)
+                      }
+                    />
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+
+      </div>
+    </div>
+  );
+};
+
+export default Lessons;
+
+
+========================================
+FILE: D:\Projects\typii\src\pages\Practice.jsx
+========================================
+
+import React, { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+
+import VirtualKeyboard from "../components/Virtualkeyboard";
+import { practiceTexts } from "../data/Lessons";
+import { checkLessonPass } from "../utils/typingCalculations";
+
+
+import "../styles.css";
+
+const STORAGE_KEY = "typingGameProgress";
+
+const Practice = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const lesson = location.state?.lesson;
+
+  // ======================================
+  // FIND LESSON PRACTICE TEXT
+  // ======================================;
+
+
+
+  const lessonPractice = practiceTexts.find(
+    (item) => item.lessonId === lesson?.id
+  );
+
+  const exercises = lessonPractice?.exercises || [];
+
+  const practiceText = exercises[0] || "";
+
+  // ======================================
+  // STATES
+  // ======================================
+  const [restrictErrors, setRestrictErrors] = useState(false);
+
+  const [progress, setProgress] = useState({
+    index: 0,
+    total: 0,
+    errors: 0,
+    accuracy: 100,
+    grossWpm: 0,
+    netWpm: 0,
+  });
+
+  const [testResult, setTestResult] = useState(null);
+
+  const [testStatus, setTestStatus] = useState("ready");
+  // ready | running | passed | failed
+
+  const [attempt, setAttempt] = useState(0);
+
+ 
+
+  // ======================================
+  // HANDLE PROGRESS
+  // ======================================
+
+  const handleProgress = (data) => {
+    setProgress(data);
+  };
+
+  // ======================================
+  // SAVE COMPLETED LESSON
+  // ======================================
+
+  const saveCompletedLesson = () => {
+    try {
+      const savedProgress = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "{}"
+      );
+
+      const completedLessonIds = Array.isArray(
+        savedProgress.completedLessonIds
+      )
+        ? [...savedProgress.completedLessonIds]
+        : [];
+
+      if (!completedLessonIds.includes(lesson.id)) {
+        completedLessonIds.push(lesson.id);
+      }
+
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          ...savedProgress,
+          completedLessonIds,
+        })
+      );
+
+      return true;
+    } catch (error) {
+      console.error("Unable to save progress:", error);
+      return false;
+    }
+  };
+
+  // ======================================
+  // HANDLE TEST COMPLETION
+  // ======================================
+
+const handleTestComplete = (results) => {
+  const passResult = checkLessonPass(results, lesson);
+
+  const finalResult = {
+    ...results,
+
+    wpm: passResult.actualWpm,
+    accuracy: passResult.actualAccuracy,
+
+    passed: passResult.passed,
+    status: passResult.status,
+
+    speedPassed: passResult.speedPassed,
+    accuracyPassed: passResult.accuracyPassed,
+    completionPassed: passResult.completionPassed,
+
+    requiredWpm: passResult.requiredWpm,
+    requiredAccuracy: passResult.requiredAccuracy,
+  };
+
+  console.log("FINAL LESSON RESULT:", finalResult);
+
+  setTestResult(finalResult);
+  setProgress(finalResult);
+
+  if (passResult.passed) {
+    setTestStatus("passed");
+    saveCompletedLesson();
+  } else {
+    setTestStatus("failed");
+  }
+};
+
+  // ======================================
+  // RETRY TEST
+  // ======================================
+
+  const handleRetry = () => {
+    setProgress({
+      index: 0,
+      total: 0,
+      errors: 0,
+      accuracy: 100,
+      grossWpm: 0,
+      netWpm: 0,
+    });
+
+    setTestResult(null);
+    setTestStatus("ready");
+
+    setAttempt((previous) => previous + 1);
+  };
+
+  // ======================================
+  // HANDLE KEY ERRORS
+  // ======================================
+
+  const handleKeyError = (data) => {
+    console.log("Expected:", data.expected);
+    console.log("Pressed:", data.pressed);
+  };
+
+  // ======================================
+  // REDIRECT IF NO LESSON
+  // ======================================
+
+  if (!lesson) {
+    return (
+      <div className="practice-page">
+        <div className="practice-empty">
+          <h2>No lesson selected</h2>
+          <p>Please select a lesson before starting practice.</p>
+
+          <button onClick={() => navigate("/lessons")}>
+            Browse Lessons
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ======================================
+  // HANDLE MISSING EXERCISE
+  // ======================================
+
+  if (!practiceText) {
+    return (
+      <div className="practice-page">
+        <div className="practice-empty">
+          <h2>Practice unavailable</h2>
+          <p>No typing exercise was found for this lesson.</p>
+
+          <button onClick={() => navigate("/lessons")}>
+            Back to Lessons
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ======================================
+  // RESULTS SCREEN
+  // ======================================
+
+  if (testStatus === "passed" || testStatus === "failed") {
+    return (
+      <div className="practice-page">
+        <div className="practice-container">
+
+          <div className="practice-header">
+            <button
+              className="back-to-lessons"
+              onClick={() => navigate("/lessons")}
+            >
+              â† Back to Lessons
+            </button>
+          </div>
+
+          <div className="lesson-complete">
+
+            <div className="lesson-complete-icon">
+              {testStatus === "passed" ? "ðŸ†" : "ðŸ’ª"}
+            </div>
+
+            <span className="section-label">
+              {testStatus === "passed"
+                ? "LESSON PASSED"
+                : "TEST NOT PASSED"}
+            </span>
+
+            <h1>
+              {testStatus === "passed"
+                ? "Excellent work!"
+                : "Keep practicing!"}
+            </h1>
+
+            <p>
+              {testStatus === "passed"
+                ? `You passed ${lesson.title}. The next lesson is now unlocked.`
+                : "You did not meet all the requirements. Try again to improve your result."}
+            </p>
+
+            {/* Results */}
+            <div className="practice-info">
+
+              <div>
+                <span>Net WPM</span>
+                <strong>
+                  {testResult?.wpm?.toFixed(1) || 0}
+               
+                </strong>
+                <small>
+                  Target: {lesson.targetWpm}
+                </small>
+              </div>
+
+              <div>
+                <span>Accuracy</span>
+                <strong>
+                  {testResult?.accuracy?.toFixed(1) || 0}%
+                </strong>
+                <small>
+                  Required: {lesson.minAccuracy}%
+                </small>
+              </div>
+
+              <div>
+                <span>Errors</span>
+                <strong>
+                  {testResult?.errors || 0}
+                </strong>
+              </div>
+
+
+            </div>
+
+            {/* Requirements */}
+            <div className="practice-instructions">
+              <h3>Lesson Requirements</h3>
+
+              <p>
+                <span>
+                 {testResult?.speedPassed ? "âœ“" : "âœ—"}
+Minimum {testResult?.requiredWpm} WPM
+                </span>
+              </p>
+
+              <p>
+                <span>
+                 {testResult?.accuracyPassed ? "âœ“" : "âœ—"}
+Minimum {testResult?.requiredAccuracy}% Accuracy
+                </span>
+              </p>
+
+              <p>
+                <span>
+                  âœ“ Time limit: {lesson.duration} seconds
+                </span>
+              </p>
+            </div>
+
+            {testStatus === "passed" && (
+              <div className="lesson-complete">
+                <h3>ðŸŽ‰ Reward Earned</h3>
+                <p>+{lesson.xp} XP</p>
+              </div>
+            )}
+
+            {/* Actions */}
+            <div className="practice-result-actions">
+
+              {testStatus === "failed" && (
+                <button onClick={handleRetry}>
+                  Try Again â†»
+                </button>
+              )}
+
+              <button onClick={() => navigate("/lessons")}>
+                {testStatus === "passed"
+                  ? "Continue Learning â†’"
+                  : "Back to Lessons"}
+              </button>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ======================================
+  // PRACTICE PAGE
+  // ======================================
+
+  return (
+    <div className="practice-page">
+      <div className="practice-container">
+
+        {/* HEADER */}
+        <div className="practice-header">
+
+          <button
+            className="back-to-lessons"
+            onClick={() => navigate("/lessons")}
+          >
+            â† Back to Lessons
+          </button>
+
+          <span className="section-label">
+            {lesson.category || "TYPING LESSON"} Â· LEVEL {lesson.level}
+          </span>
+
+          <h1>{lesson.title}</h1>
+
+          <p>{lesson.description}</p>
+
+        </div>
+
+        {/* LESSON DETAILS */}
+        <div className="practice-info">
+
+          <div>
+            <span>Difficulty</span>
+            <strong>{lesson.category || "Beginner"}</strong>
+          </div>
+
+          <div>
+            <span>Time Limit</span>
+            <strong>{lesson.duration}s</strong>
+          </div>
+
+          <div>
+            <span>Target Speed</span>
+            <strong>{lesson.targetWpm} WPM</strong>
+          </div>
+
+          <div>
+            <span>Accuracy</span>
+            <strong>{lesson.minAccuracy}%</strong>
+          </div>
+
+        </div>
+
+        {/* INSTRUCTIONS */}
+        <div className="practice-instructions">
+          <h3>How to pass this lesson</h3>
+
+          <p>
+            Type the displayed passage before the timer expires.
+            Maintain the required accuracy and net typing speed
+            to complete this level.
+          </p>
+
+          <p>
+            Incorrect characters count as errors. You can continue
+            typing after mistakes, but they affect your accuracy.
+          </p>
+        </div>
+
+        {/* LIVE TYPING TEST */}
+        <div className="practice-keyboard-card">
+
+          <div className="practice-card-heading">
+
+            <div>
+              <h2>Timed Typing Test</h2>
+              <p>Focus on accuracy and maintain your rhythm.</p>
+            </div>
+
+            <span className="practice-status">
+              {testStatus === "ready" ? "Ready" : "In Progress"}
+            </span>
+
+          </div>
+
+<div className="restrict-errors-control">
+  <div>
+    <strong>Restrict Errors</strong>
+    <p>
+      {restrictErrors
+        ? "Incorrect keys are blocked. Correct the character to continue."
+        : "Incorrect characters are accepted and marked red."}
+    </p>
+  </div>
+
+  <label className="switch">
+    <input
+      type="checkbox"
+      checked={restrictErrors}
+      onChange={(event) => setRestrictErrors(event.target.checked)}
+    />
+    <span className="switch-slider"></span>
+  </label>
+</div>
+
+
+       <VirtualKeyboard
+  key={`${lesson.id}-${attempt}`}
+  text={practiceText}
+  duration={lesson.duration}
+  restrictErrors={restrictErrors}
+  showFingerColors={true}
+  showText={true}
+  showStats={true}
+  onProgress={handleProgress}
+  onKeyError={handleKeyError}
+  onComplete={handleTestComplete}
+/>
+        </div>
+
+      </div>
+    </div>
+  );
+};
+
+export default Practice;
+
+
+
+========================================
+FILE: D:\Projects\typii\src\pages\Settings.jsx
+========================================
+
+import React, { useEffect, useState } from "react";
+import "../styles.css";
+
+const DEFAULT_SETTINGS = {
+  restrictErrors: false,
+  autoScroll: true,
+  showKeyboard: true,
+  showFingerColors: true,
+  showStats: true,
+  testDuration: 60,
+};
+
+const STORAGE_KEY = "typingSettings";
+
+const Settings = () => {
+  const [settings, setSettings] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved
+        ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) }
+        : DEFAULT_SETTINGS;
+    } catch {
+      return DEFAULT_SETTINGS;
+    }
+  });
+
+  const [savedMessage, setSavedMessage] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    setSavedMessage(true);
+
+    const timeout = setTimeout(() => {
+      setSavedMessage(false);
+    }, 1500);
+
+    return () => clearTimeout(timeout);
+  }, [settings]);
+
+  const updateSetting = (key, value) => {
+    setSettings((previous) => ({
+      ...previous,
+      [key]: value,
+    }));
+  };
+
+  const resetSettings = () => {
+    setSettings({ ...DEFAULT_SETTINGS });
+  };
+
+  const SettingToggle = ({ title, description, setting }) => (
+    <div className="setting-option">
+      <div className="setting-option-info">
+        <h3>{title}</h3>
+        <p>{description}</p>
+      </div>
+
+      <label className="setting-switch">
+        <input
+          type="checkbox"
+          checked={settings[setting]}
+          onChange={(e) =>
+            updateSetting(setting, e.target.checked)
+          }
+        />
+        <span className="setting-slider"></span>
+      </label>
+    </div>
+  );
+
+  return (
+    <div className="settings-page">
+      {/* Header */}
+      <div className="settings-header">
+        <div>
+          <p className="settings-eyebrow">SYSTEM / PREFERENCES</p>
+          <h1>Settings</h1>
+          <p className="settings-subtitle">
+            Customize your typing experience.
+          </p>
+        </div>
+
+        <div className="settings-save-status">
+          <span className="settings-status-dot"></span>
+          {savedMessage ? "Settings saved" : "All changes saved"}
+        </div>
+      </div>
+
+      {/* Typing settings */}
+      <section className="settings-section">
+        <div className="settings-section-heading">
+          <span className="settings-section-icon">âŒ¨ï¸</span>
+          <div>
+            <h2>Typing preferences</h2>
+            <p>Control how typing practice behaves.</p>
+          </div>
+        </div>
+
+        <div className="settings-options">
+          <SettingToggle
+            title="Restrict incorrect keys"
+            description="Prevent moving forward until you press the correct character."
+            setting="restrictErrors"
+          />
+
+          <SettingToggle
+            title="Follow current character"
+            description="Automatically scroll the text to keep your current character visible."
+            setting="autoScroll"
+          />
+        </div>
+      </section>
+
+      {/* Keyboard settings */}
+      <section className="settings-section">
+        <div className="settings-section-heading">
+          <span className="settings-section-icon">ðŸ–¥ï¸</span>
+          <div>
+            <h2>Virtual keyboard</h2>
+            <p>Customize your on-screen keyboard.</p>
+          </div>
+        </div>
+
+        <div className="settings-options">
+          <SettingToggle
+            title="Show virtual keyboard"
+            description="Display the keyboard during practice and tests."
+            setting="showKeyboard"
+          />
+
+          <SettingToggle
+            title="Show finger colors"
+            description="Use different colors to identify which finger should press each key."
+            setting="showFingerColors"
+          />
+
+          <SettingToggle
+            title="Show live statistics"
+            description="Display typing speed, accuracy, errors, and progress."
+            setting="showStats"
+          />
+        </div>
+      </section>
+
+      {/* Test settings */}
+      <section className="settings-section">
+        <div className="settings-section-heading">
+          <span className="settings-section-icon">â±ï¸</span>
+          <div>
+            <h2>Test preferences</h2>
+            <p>Choose your default typing test duration.</p>
+          </div>
+        </div>
+
+        <div className="setting-option">
+          <div className="setting-option-info">
+            <h3>Default test duration</h3>
+            <p>Used when you open the tests page.</p>
+          </div>
+
+          <select
+            className="settings-select"
+            value={settings.testDuration}
+            onChange={(e) =>
+              updateSetting("testDuration", Number(e.target.value))
+            }
+          >
+            <option value={60}>1 minute</option>
+            <option value={180}>3 minutes</option>
+            <option value={300}>5 minutes</option>
+          </select>
+        </div>
+      </section>
+
+      {/* Reset */}
+      <section className="settings-reset-section">
+        <div>
+          <h2>Reset preferences</h2>
+          <p>
+            Restore all settings to their default values.
+            Your lessons and typing progress will not be deleted.
+          </p>
+        </div>
+
+        <button
+          className="settings-reset-button"
+          onClick={resetSettings}
+        >
+          Reset settings
+        </button>
+      </section>
+
+      <div className="settings-footer">
+        <span>LOCAL CONFIGURATION</span>
+        <span>Changes are saved automatically on this device.</span>
+      </div>
+    </div>
+  );
+};
+
+export default Settings;
+
+
+
+========================================
+FILE: D:\Projects\typii\src\pages\Tests.jsx
+========================================
+
+import React, { useState } from "react";
+import { loremIpsum } from "lorem-ipsum";
+
+import VirtualKeyboard from "../components/Virtualkeyboard";
+import "../styles.css";
+
+const testCategories = [
+  { id: "beginner", name: "Beginner", targetWpm: 20 },
+  { id: "intermediate", name: "Intermediate", targetWpm: 35 },
+  { id: "advanced", name: "Advanced", targetWpm: 50 },
+];
+
+const testDurations = [1, 3, 5];
+
+const Tests = () => {
+  const [difficulty, setDifficulty] = useState("beginner");
+  const [duration, setDuration] = useState(1);
+
+  const [test, setTest] = useState(null);
+  const [started, setStarted] = useState(false);
+  const [result, setResult] = useState(null);
+
+  const [restrictErrors, setRestrictErrors] = useState(false);
+
+  const selectedCategory = testCategories.find(
+    (category) => category.id === difficulty
+  );
+
+  // Generate a passage based on selected test duration
+  const generateTest = () => {
+    const targetWpm = selectedCategory.targetWpm;
+
+    // Generate approximately enough words for the selected duration
+    const wordCount = targetWpm * duration;
+
+    const passage = loremIpsum({
+      count: wordCount,
+      units: "words",
+      format: "plain",
+    });
+
+    setTest({
+      id: Date.now(),
+      title: `${selectedCategory.name} Typing Test`,
+      difficulty: selectedCategory.name,
+      duration,
+      targetWpm,
+      minAccuracy: 95,
+      text: passage,
+    });
+
+    setStarted(false);
+    setResult(null);
+  };
+
+  // Start test on this page
+  const startTest = () => {
+    if (!test) return;
+
+    setResult(null);
+    setStarted(true);
+  };
+
+  // Evaluate test results
+  const handleTestComplete = (data) => {
+    const completed = data.completed === true;
+
+    const speedPassed = data.wpm >= test.targetWpm;
+    const accuracyPassed = data.accuracy >= test.minAccuracy;
+
+    const passed =
+      completed &&
+      speedPassed &&
+      accuracyPassed;
+
+    setResult({
+      ...data,
+      passed,
+      completed,
+      speedPassed,
+      accuracyPassed,
+    });
+  };
+
+  const resetTest = () => {
+    setStarted(false);
+    setResult(null);
+    setTest(null);
+  };
+
+  return (
+    <div className="tests-page">
+
+      <div className="tests-header">
+        <h1>Typing Tests</h1>
+        <p>
+          Challenge yourself and improve your typing speed.
+        </p>
+      </div>
+
+      {/* Test settings */}
+      {!started && !result && (
+        <div className="test-settings">
+
+          <div className="test-setting">
+            <label>Difficulty</label>
+
+            <select
+              value={difficulty}
+              onChange={(e) => {
+                setDifficulty(e.target.value);
+                setTest(null);
+              }}
+            >
+              {testCategories.map((category) => (
+                <option
+                  key={category.id}
+                  value={category.id}
+                >
+                  {category.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="test-setting">
+            <label>Duration</label>
+
+            <select
+              value={duration}
+              onChange={(e) => {
+                setDuration(Number(e.target.value));
+                setTest(null);
+              }}
+            >
+              {testDurations.map((time) => (
+                <option key={time} value={time}>
+                  {time} Minute{time > 1 ? "s" : ""}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <button
+            onClick={generateTest}
+            className="generate-test-btn"
+          >
+            Generate Random Test
+          </button>
+
+        </div>
+      )}
+
+      {/* Generated passage preview */}
+      {test && !started && !result && (
+        <div className="generated-test">
+
+          <div className="generated-test-header">
+            <div>
+              <span className="test-difficulty">
+                {test.difficulty}
+              </span>
+
+              <h2>{test.title}</h2>
+            </div>
+
+            <span className="test-duration">
+              {test.duration} min
+            </span>
+          </div>
+
+          <div className="test-requirements">
+            <div>
+              <strong>{test.targetWpm}</strong>
+              <span>Target WPM</span>
+            </div>
+
+            <div>
+              <strong>{test.minAccuracy}%</strong>
+              <span>Required Accuracy</span>
+            </div>
+          </div>
+
+          <div className="test-passage">
+            <p>{test.text}</p>
+          </div>
+
+          <button
+            onClick={startTest}
+            className="start-test-btn"
+          >
+            Start Test
+          </button>
+
+          <button
+            onClick={generateTest}
+            className="generate-test-btn"
+          >
+            Generate Another Passage
+          </button>
+
+        </div>
+      )}
+
+      {/* Active test: keyboard stays on Tests page */}
+      {started && test && (
+        <div className="active-test">
+
+          <div className="active-test-header">
+            <div>
+              <h2>{test.title}</h2>
+              <p>
+                Target: {test.targetWpm} WPM
+                {" | "}
+                Accuracy: {test.minAccuracy}%
+              </p>
+            </div>
+
+            <button onClick={resetTest}>
+              Exit Test
+            </button>
+          </div>
+
+          <label className="restrict-errors-option">
+            <input
+              type="checkbox"
+              checked={restrictErrors}
+              onChange={(e) =>
+                setRestrictErrors(e.target.checked)
+              }
+            />
+
+            Restrict typing when an incorrect key is pressed
+          </label>
+
+          <VirtualKeyboard
+            key={test.id}
+            text={test.text}
+            duration={test.duration * 60}
+            restrictErrors={restrictErrors}
+            showFingerColors={true}
+            showText={true}
+            showStats={true}
+            onComplete={handleTestComplete}
+          />
+
+        </div>
+      )}
+
+      {/* Test result */}
+      {result && (
+        <div className="test-result">
+
+          <h2>
+            {result.passed ? "Test Passed!" : "Test Failed"}
+          </h2>
+
+          <p>
+            {result.passed
+              ? "Great work! You achieved all the required targets."
+              : "You did not meet all the required targets. Try again!"}
+          </p>
+
+          <div className="test-requirements">
+            <div>
+              <strong>{Number(result.wpm || 0).toFixed(1)}</strong>
+              <span>Your WPM</span>
+            </div>
+
+            <div>
+              <strong>{Number(result.accuracy || 0).toFixed(1)}%</strong>
+              <span>Your Accuracy</span>
+            </div>
+
+            <div>
+              <strong>{result.errors || 0}</strong>
+              <span>Errors</span>
+            </div>
+          </div>
+
+          <div className="test-result-checks">
+            <p>
+              {result.completed ? "âœ“" : "âœ—"}
+              {" "}
+              Completed entire passage
+            </p>
+
+            <p>
+              {result.speedPassed ? "âœ“" : "âœ—"}
+              {" "}
+              Required speed: {test.targetWpm} WPM
+            </p>
+
+            <p>
+              {result.accuracyPassed ? "âœ“" : "âœ—"}
+              {" "}
+              Required accuracy: {test.minAccuracy}%
+            </p>
+          </div>
+
+          <button
+            onClick={startTest}
+            className="start-test-btn"
+          >
+            Try Again
+          </button>
+
+          <button
+            onClick={resetTest}
+            className="generate-test-btn"
+          >
+            Back to Test Settings
+          </button>
+
+        </div>
+      )}
+
+      {/* Empty state */}
+      {!test && !started && (
+        <div className="test-empty">
+          <div className="test-empty-icon">âŒ¨ï¸</div>
+          <h2>Ready for a challenge?</h2>
+          <p>
+            Select your difficulty and duration,
+            then generate a random typing test.
+          </p>
+        </div>
+      )}
+
+    </div>
+  );
+};
+
+export default Tests;
+
+
+
+========================================
+FILE: D:\Projects\typii\src\pages\WeakKeyDetection.jsx
+========================================
+
+import React, { useState, useEffect, useRef } from "react";
+
+import VirtualKeyboard from "../components/Virtualkeyboard";
+
+import {
+  generateParagraph,
+  generateWordsForLetters,
+  alphabet,
+} from "../utils/wordGenerator";
+
+import "../styles.css";
+
+const STORAGE_KEY = "typing-weak-key-stats";
+
+// =====================================
+// INITIAL STATISTICS
+// =====================================
+
+const createEmptyStats = () => {
+  const result = {};
+
+  alphabet.forEach((letter) => {
+    result[letter] = {
+      attempts: 0,
+      correct: 0,
+      errors: 0,
+    };
+  });
+
+  return result;
+};
+
+// =====================================
+// LOAD SAVED STATISTICS
+// =====================================
+
+const getSavedStats = () => {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(STORAGE_KEY)
+    );
+
+    return {
+      ...createEmptyStats(),
+      ...(saved || {}),
+    };
+  } catch {
+    return createEmptyStats();
+  }
+};
+
+// =====================================
+// COMPONENT
+// =====================================
+
+const WeakKeyDetection = () => {
+  // =====================================
+  // PAGE STATES
+  // =====================================
+
+  const [phase, setPhase] = useState("assessment");
+
+  const [paragraph, setParagraph] = useState(
+    () => generateParagraph(100)
+  );
+
+  const [assessmentStats, setAssessmentStats] = useState(
+    createEmptyStats()
+  );
+
+  const assessmentStatsRef = useRef(createEmptyStats());
+
+  const [savedStats, setSavedStats] = useState(getSavedStats);
+
+  const [weakLetters, setWeakLetters] = useState([]);
+
+  // =====================================
+  // PRACTICE STATES
+  // =====================================
+
+  const [practiceMode, setPracticeMode] = useState("");
+
+  const [practiceText, setPracticeText] = useState("");
+
+  const [practiceTitle, setPracticeTitle] = useState("");
+
+  const [selectedLetter, setSelectedLetter] = useState("");
+
+  const [weakPracticeIndex, setWeakPracticeIndex] = useState(0);
+
+  const [sessionId, setSessionId] = useState(0);
+
+  const [practiceResults, setPracticeResults] = useState([]);
+
+  // =====================================
+  // SAVE STATISTICS
+  // =====================================
+
+  useEffect(() => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(savedStats)
+    );
+  }, [savedStats]);
+
+  // =====================================
+  // RECORD KEY ATTEMPTS
+  // =====================================
+
+  const recordKey = (letter, isCorrect) => {
+    const key = letter?.toLowerCase();
+
+    if (!/^[a-z]$/.test(key || "")) return;
+
+    const previous = assessmentStatsRef.current;
+
+    const updated = {
+      ...previous,
+
+      [key]: {
+        attempts: previous[key].attempts + 1,
+
+        correct:
+          previous[key].correct +
+          (isCorrect ? 1 : 0),
+
+        errors:
+          previous[key].errors +
+          (isCorrect ? 0 : 1),
+      },
+    };
+
+    // Update ref immediately so the last key is included
+    assessmentStatsRef.current = updated;
+
+    setAssessmentStats(updated);
+  };
+
+  const handleCorrectKey = ({ expected }) => {
+    recordKey(expected, true);
+  };
+
+  const handleIncorrectKey = ({ expected }) => {
+    recordKey(expected, false);
+  };
+
+  // =====================================
+  // GET LETTER ACCURACY
+  // =====================================
+
+  const getAccuracy = (letter, stats = assessmentStats) => {
+    const item = stats[letter];
+
+    if (!item || item.attempts === 0) {
+      return null;
+    }
+
+    return Math.round(
+      (item.correct / item.attempts) * 100
+    );
+  };
+
+  // =====================================
+  // CALCULATE WEAK LETTERS
+  // =====================================
+
+  const calculateWeakLetters = (stats) => {
+    const analyzed = alphabet
+      .map((letter) => {
+        const item = stats[letter];
+
+        return {
+          letter,
+          attempts: item.attempts,
+          correct: item.correct,
+          errors: item.errors,
+
+          accuracy:
+            item.attempts > 0
+              ? Math.round(
+                  (item.correct / item.attempts) * 100
+                )
+              : 100,
+        };
+      })
+      .filter((item) => item.attempts >= 2)
+      .sort((a, b) => a.accuracy - b.accuracy);
+
+    // Select letters below 90% accuracy
+    let weak = analyzed.filter(
+      (item) => item.accuracy < 90
+    );
+
+    // If no letter is below 90%, select the
+    // three lowest-accuracy letters
+    if (weak.length === 0 && analyzed.length > 0) {
+      weak = analyzed.slice(
+        0,
+        Math.min(3, analyzed.length)
+      );
+    }
+
+    return weak;
+  };
+
+  // =====================================
+  // COMPLETE ASSESSMENT
+  // =====================================
+
+  const handleAssessmentComplete = () => {
+    const results = assessmentStatsRef.current;
+
+    setAssessmentStats(results);
+    setSavedStats(results);
+
+    const weak = calculateWeakLetters(results);
+
+    setWeakLetters(weak);
+    setPhase("results");
+  };
+
+  // =====================================
+  // GENERATE WORDS FOR ONE LETTER
+  // =====================================
+
+  const createLetterPractice = (letter, count = 25) => {
+    const words = generateWordsForLetters(
+      [letter],
+      count
+    );
+
+    return words.join(" ");
+  };
+
+  // =====================================
+  // START WEAK-KEY PRACTICE
+  // =====================================
+
+  const startWeakPractice = () => {
+    if (weakLetters.length === 0) return;
+
+    const firstLetter = weakLetters[0].letter;
+
+    const words = createLetterPractice(firstLetter);
+
+    if (!words) return;
+
+    setPracticeMode("weak");
+
+    setWeakPracticeIndex(0);
+
+    setPracticeResults([]);
+
+    setSelectedLetter(firstLetter);
+
+    setPracticeText(words);
+
+    setPracticeTitle(
+      `Practice Letter ${firstLetter.toUpperCase()}`
+    );
+
+    setSessionId((previous) => previous + 1);
+
+    setPhase("practice");
+  };
+
+  // =====================================
+  // MOVE TO NEXT WEAK LETTER
+  // =====================================
+
+  const nextWeakLetter = () => {
+    const nextIndex = weakPracticeIndex + 1;
+
+    // All weak letters completed
+    if (nextIndex >= weakLetters.length) {
+      setPhase("practiceComplete");
+      return;
+    }
+
+    const nextLetter = weakLetters[nextIndex].letter;
+
+    const words = createLetterPractice(nextLetter);
+
+    if (!words) {
+      setPhase("practiceComplete");
+      return;
+    }
+
+    setWeakPracticeIndex(nextIndex);
+
+    setSelectedLetter(nextLetter);
+
+    setPracticeText(words);
+
+    setPracticeTitle(
+      `Practice Letter ${nextLetter.toUpperCase()}`
+    );
+
+    setSessionId((previous) => previous + 1);
+  };
+
+  // =====================================
+  // COMPLETE CURRENT WEAK LETTER
+  // =====================================
+
+  const handleWeakPracticeComplete = (result) => {
+    if (!result.completed) return;
+
+    setPracticeResults((previous) => [
+      ...previous,
+      {
+        letter: selectedLetter,
+        wpm: result.wpm,
+        accuracy: result.accuracy,
+      },
+    ]);
+
+    nextWeakLetter();
+  };
+
+  // =====================================
+  // START A-Z PRACTICE
+  // =====================================
+
+  const startLetterPractice = (letter) => {
+    const words = createLetterPractice(letter, 30);
+
+    if (!words) return;
+
+    setPracticeMode("single");
+
+    setSelectedLetter(letter);
+
+    setPracticeText(words);
+
+    setPracticeTitle(
+      `Words Containing ${letter.toUpperCase()}`
+    );
+
+    setSessionId((previous) => previous + 1);
+
+    setPhase("practice");
+  };
+
+  // =====================================
+  // GENERATE ANOTHER SET OF WORDS
+  // =====================================
+
+  const generateAnotherSet = () => {
+    if (!selectedLetter) return;
+
+    const count = practiceMode === "weak" ? 25 : 30;
+
+    const words = createLetterPractice(
+      selectedLetter,
+      count
+    );
+
+    if (!words) return;
+
+    setPracticeText(words);
+
+    setSessionId((previous) => previous + 1);
+  };
+
+  // =====================================
+  // RESTART ASSESSMENT
+  // =====================================
+
+  const restartAssessment = () => {
+    const empty = createEmptyStats();
+
+    assessmentStatsRef.current = empty;
+
+    setAssessmentStats(empty);
+
+    setParagraph(generateParagraph(100));
+
+    setWeakLetters([]);
+
+    setPhase("assessment");
+  };
+
+  // =====================================
+  // RESET SAVED STATISTICS
+  // =====================================
+
+  const resetSavedStats = () => {
+    const empty = createEmptyStats();
+
+    assessmentStatsRef.current = empty;
+
+    setAssessmentStats(empty);
+
+    setSavedStats(empty);
+
+    setWeakLetters([]);
+
+    localStorage.removeItem(STORAGE_KEY);
+  };
+
+  // =====================================
+  // RETURN TO RESULTS
+  // =====================================
+
+  const backToResults = () => {
+    setPhase("results");
+  };
+
+  // =====================================
+  // RENDER
+  // =====================================
+
+  return (
+    <div className="weak-page">
+
+      {/* =====================================
+          PAGE HEADER
+      ===================================== */}
+
+      <div className="weak-header">
+        <div>
+          <span className="weak-label">
+            PERSONALIZED TYPING TRAINING
+          </span>
+
+          <h1>Weak Key Detection</h1>
+
+          <p>
+            Discover your problem keys and improve
+            your typing accuracy with targeted practice.
+          </p>
+        </div>
+      </div>
+
+      {/* =====================================
+          PAGE STEPS
+      ===================================== */}
+
+      <div className="weak-steps">
+
+        <div
+          className={
+            phase === "assessment"
+              ? "weak-step active"
+              : "weak-step"
+          }
+        >
+          <span>1</span>
+          Assessment
+        </div>
+
+        <div
+          className={
+            phase === "results"
+              ? "weak-step active"
+              : "weak-step"
+          }
+        >
+          <span>2</span>
+          Analysis
+        </div>
+
+        <div
+          className={
+            phase === "practice" ||
+            phase === "practiceComplete"
+              ? "weak-step active"
+              : "weak-step"
+          }
+        >
+          <span>3</span>
+          Practice
+        </div>
+
+      </div>
+
+      {/* =====================================
+          ASSESSMENT PAGE
+      ===================================== */}
+
+      {phase === "assessment" && (
+
+        <section className="weak-card">
+
+          <div className="weak-card-heading">
+            <div>
+              <h2>Typing Assessment</h2>
+
+              <p>
+                Type the paragraph naturally. Your mistakes
+                will be recorded for each letter.
+              </p>
+            </div>
+
+            <span className="weak-duration">
+              2 Minutes
+            </span>
+          </div>
+
+          <div className="assessment-info">
+
+            <div>
+              <strong>100</strong>
+              <span>Words approximately</span>
+            </div>
+
+            <div>
+              <strong>Aâ€“Z</strong>
+              <span>Letter analysis</span>
+            </div>
+
+            <div>
+              <strong>Live</strong>
+              <span>Error tracking</span>
+            </div>
+
+          </div>
+
+          <VirtualKeyboard
+            key={`assessment-${paragraph}`}
+            text={paragraph}
+            duration={120}
+            restrictErrors={false}
+            showFingerColors={true}
+            showText={true}
+            showStats={true}
+            minWpm={0}
+            minAccuracy={0}
+            onKeyCorrect={handleCorrectKey}
+            onKeyError={handleIncorrectKey}
+            onComplete={handleAssessmentComplete}
+          />
+
+        </section>
+      )}
+
+      {/* =====================================
+          RESULTS PAGE
+      ===================================== */}
+
+      {phase === "results" && (
+
+        <>
+          <section className="weak-card">
+
+            <div className="weak-card-heading">
+
+              <div>
+                <h2>Your Typing Analysis</h2>
+
+                <p>
+                  These results are based on your
+                  paragraph assessment.
+                </p>
+              </div>
+
+              <button
+                className="weak-secondary-button"
+                onClick={restartAssessment}
+              >
+                Retake Test
+              </button>
+
+            </div>
+
+            {/* Weak Letters */}
+
+            <div className="weak-result-box">
+
+              <h3>Keys That Need Improvement</h3>
+
+              {weakLetters.length > 0 ? (
+
+                <div className="weak-letter-list">
+
+                  {weakLetters.map((item) => (
+                    <div
+                      className="weak-letter-item"
+                      key={item.letter}
+                    >
+                      <strong>
+                        {item.letter.toUpperCase()}
+                      </strong>
+
+                      <span>
+                        {item.accuracy}% accuracy
+                      </span>
+
+                      <small>
+                        {item.errors} errors
+                      </small>
+                    </div>
+                  ))}
+
+                </div>
+
+              ) : (
+
+                <p>
+                  Not enough letter attempts were recorded.
+                  Try a longer assessment.
+                </p>
+
+              )}
+
+            </div>
+
+            <button
+              className="weak-primary-button"
+              onClick={startWeakPractice}
+              disabled={weakLetters.length === 0}
+            >
+              Practice My Weak Keys
+            </button>
+
+          </section>
+
+          {/* All Letter Statistics */}
+
+          <section className="weak-card">
+
+            <div className="weak-card-heading">
+              <div>
+                <h2>All Letter Statistics</h2>
+
+                <p>
+                  Accuracy for each letter recorded
+                  during your assessment.
+                </p>
+              </div>
+            </div>
+
+            <div className="alphabet-stats">
+
+              {alphabet.map((letter) => {
+                const item = assessmentStats[letter];
+
+                const accuracy = getAccuracy(
+                  letter,
+                  assessmentStats
+                );
+
+                return (
+                  <div
+                    className="alphabet-stat"
+                    key={letter}
+                  >
+                    <strong>
+                      {letter.toUpperCase()}
+                    </strong>
+
+                    <span>
+                      {accuracy === null
+                        ? "â€”"
+                        : `${accuracy}%`}
+                    </span>
+
+                    <small>
+                      {item.errors} errors
+                    </small>
+                  </div>
+                );
+              })}
+
+            </div>
+
+          </section>
+        </>
+      )}
+
+      {/* =====================================
+          PRACTICE PAGE
+      ===================================== */}
+
+      {phase === "practice" && (
+
+        <section className="weak-card">
+
+          <div className="weak-card-heading">
+
+            <div>
+              <h2>{practiceTitle}</h2>
+
+              <p>
+                Practice words containing this letter.
+              </p>
+            </div>
+
+            <button
+              className="weak-secondary-button"
+              onClick={backToResults}
+            >
+              Back to Analysis
+            </button>
+
+          </div>
+
+          {/* Sequential Weak Letter Progress */}
+
+          {practiceMode === "weak" && (
+
+            <>
+              <div className="weak-practice-progress">
+
+                {weakLetters.map((item, i) => (
+                  <div
+                    key={item.letter}
+                    className={[
+                      "weak-practice-letter",
+                      i === weakPracticeIndex
+                        ? "active"
+                        : "",
+                      i < weakPracticeIndex
+                        ? "completed"
+                        : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                  >
+                    {item.letter.toUpperCase()}
+                  </div>
+                ))}
+
+              </div>
+
+              <p className="weak-practice-count">
+                Letter {weakPracticeIndex + 1} of{" "}
+                {weakLetters.length}
+              </p>
+            </>
+
+          )}
+
+          {/* Current Letter */}
+
+          <div className="weak-current-letter">
+            {selectedLetter.toUpperCase()}
+          </div>
+
+          {/* Virtual Keyboard */}
+
+          <VirtualKeyboard
+            key={`practice-${sessionId}`}
+            text={practiceText}
+            duration={300}
+            restrictErrors={false}
+            showFingerColors={true}
+            showText={true}
+            showStats={true}
+            minWpm={0}
+            minAccuracy={0}
+            onComplete={
+              practiceMode === "weak"
+                ? handleWeakPracticeComplete
+                : undefined
+            }
+          />
+
+          {/* Practice Controls */}
+
+          <div className="weak-practice-controls">
+
+            <button
+              className="weak-secondary-button"
+              onClick={generateAnotherSet}
+            >
+              Generate New Words
+            </button>
+
+            {practiceMode === "weak" && (
+
+              <button
+                className="weak-primary-button"
+                onClick={nextWeakLetter}
+              >
+                {weakPracticeIndex === weakLetters.length - 1
+                  ? "Finish Practice"
+                  : "Next Letter"}
+              </button>
+
+            )}
+
+          </div>
+
+        </section>
+      )}
+
+      {/* =====================================
+          PRACTICE COMPLETE
+      ===================================== */}
+
+      {phase === "practiceComplete" && (
+
+        <section className="weak-card practice-complete">
+
+          <div className="practice-complete-icon">
+            âœ“
+          </div>
+
+          <h2>Weak Key Practice Completed!</h2>
+
+          <p>
+            You have completed practice for all your
+            detected weak letters.
+          </p>
+
+          <div className="weak-completed-list">
+
+            {weakLetters.map((item) => (
+              <div
+                className="weak-completed-item"
+                key={item.letter}
+              >
+                <strong>
+                  {item.letter.toUpperCase()}
+                </strong>
+
+                <span>Completed</span>
+              </div>
+            ))}
+
+          </div>
+
+          <button
+            className="weak-primary-button"
+            onClick={backToResults}
+          >
+            Back to Analysis
+          </button>
+
+        </section>
+      )}
+
+      {/* =====================================
+          ALL KEYS A-Z PRACTICE
+      ===================================== */}
+
+      <section className="weak-card all-keys-section">
+
+        <div className="weak-card-heading">
+          <div>
+            <h2>Practice All Keys Aâ€“Z</h2>
+
+            <p>
+              Select any letter to generate words
+              containing that letter.
+            </p>
+          </div>
+        </div>
+
+        <div className="all-keys-grid">
+
+          {alphabet.map((letter) => {
+            const accuracy = getAccuracy(letter);
+
+            const isWeak = weakLetters.some(
+              (item) => item.letter === letter
+            );
+
+            return (
+              <button
+                key={letter}
+                className={[
+                  "all-key-button",
+                  isWeak ? "weak-key-button" : "",
+                  selectedLetter === letter &&
+                  phase === "practice"
+                    ? "selected-key-button"
+                    : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+
+                onClick={() => startLetterPractice(letter)}
+              >
+                <strong>
+                  {letter.toUpperCase()}
+                </strong>
+
+                <small>
+                  {accuracy === null
+                    ? "Practice"
+                    : `${accuracy}%`}
+                </small>
+              </button>
+            );
+          })}
+
+        </div>
+
+      </section>
+
+      {/* =====================================
+          SAVED PROGRESS
+      ===================================== */}
+
+      <section className="weak-card saved-weak-section">
+
+        <div>
+          <h2>Saved Weak Key Progress</h2>
+
+          <p>
+            Your latest paragraph assessment is saved
+            in this browser.
+          </p>
+        </div>
+
+        <button
+          className="weak-secondary-button"
+          onClick={resetSavedStats}
+        >
+          Reset Statistics
+        </button>
+
+      </section>
+
+    </div>
+  );
+};
+
+export default WeakKeyDetection;
+
+
+
+========================================
+FILE: D:\Projects\typii\src\utils\typingCalculations.js
+========================================
+
+export const calculateTypingResults = ({
+  correctCharacters = 0,
+  totalCharacters = 0,
+  elapsedSeconds = 0,
+}) => {
+  const minutes = elapsedSeconds / 60;
+
+  const errors = Math.max(
+    0,
+    totalCharacters - correctCharacters
+  );
+
+  const accuracy =
+    totalCharacters > 0
+      ? (correctCharacters / totalCharacters) * 100
+      : 100;
+
+  const grossWpm =
+    minutes > 0
+      ? totalCharacters / 5 / minutes
+      : 0;
+
+  // Net WPM = Gross WPM - error penalty
+  const netWpm =
+    minutes > 0
+      ? Math.max(0, grossWpm - errors / minutes)
+      : 0;
+
+  return {
+    correctCharacters,
+    totalCharacters,
+    errors,
+    accuracy: Number(accuracy.toFixed(2)),
+    grossWpm: Number(grossWpm.toFixed(2)),
+    netWpm: Number(netWpm.toFixed(2)),
+    elapsedSeconds,
+  };
+};
+
+
+// Use this for live typing statistics
+export const calculateTypingStats = ({
+  correct = 0,
+  errors = 0,
+  total = 0,
+  elapsedSeconds = 0,
+}) => {
+  return calculateTypingResults({
+    correctCharacters: correct,
+    totalCharacters: total,
+    elapsedSeconds,
+  });
+};
+
+
+export const checkLessonPass = (results, lesson) => {
+  const requiredWpm = Number(lesson?.targetWpm ?? 30);
+  const requiredAccuracy = Number(lesson?.minAccuracy ?? 95);
+
+  // Accept the WPM field returned by VirtualKeyboard
+  const actualWpm = Number(
+    results?.wpm ?? results?.netWpm ?? 0
+  );
+
+  const actualAccuracy = Number(
+    results?.accuracy ?? 0
+  );
+
+  // Must complete the entire passage
+  const completionPassed = results?.completed === true;
+
+  // Check speed
+  const speedPassed = actualWpm >= requiredWpm;
+
+  // Check accuracy
+  const accuracyPassed = actualAccuracy >= requiredAccuracy;
+
+  const passed =
+    completionPassed &&
+    speedPassed &&
+    accuracyPassed;
+
+  return {
+    passed,
+    status: passed ? "PASSED" : "FAILED",
+
+    completionPassed,
+    speedPassed,
+    accuracyPassed,
+
+    actualWpm,
+    actualAccuracy,
+
+    requiredWpm,
+    requiredAccuracy,
+  };
+};
+
+
+
+========================================
+FILE: D:\Projects\typii\src\utils\wordGenerator.js
+========================================
+
+import { generate } from "random-words";
+
+// Generate a paragraph for the assessment test
+export const generateParagraph = (count = 100) => {
+  return generate({
+    exactly: count,
+    minLength: 2,
+    maxLength: 9,
+  })
+    .map((word) => word.toLowerCase())
+    .filter((word) => /^[a-z]+$/.test(word))
+    .join(" ");
+};
+
+// Generate words containing any selected letter
+export const generateWordsForLetters = (
+  letters = [],
+  count = 20
+) => {
+  const selectedLetters = letters.map((letter) =>
+    letter.toLowerCase()
+  );
+
+  if (!selectedLetters.length) return [];
+
+  const generated = generate({
+    exactly: 1200,
+    minLength: 3,
+    maxLength: 9,
+  });
+
+  const matchingWords = generated
+    .map((word) => word.toLowerCase())
+    .filter((word) => /^[a-z]+$/.test(word))
+    .filter((word) =>
+      selectedLetters.some((letter) => word.includes(letter))
+    );
+
+  return [...new Set(matchingWords)].slice(0, count);
+};
+
+// Generate a complete A-Z alphabet
+export const alphabet = "abcdefghijklmnopqrstuvwxyz".split("");
+
