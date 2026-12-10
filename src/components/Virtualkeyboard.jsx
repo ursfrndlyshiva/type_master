@@ -1,3 +1,4 @@
+
 import React, {
   useCallback,
   useEffect,
@@ -10,11 +11,56 @@ import {
   fingerColors,
 } from "../data/KeyboardData";
 
+// =========================================
+// HELPER: FIND VIRTUAL KEY
+// =========================================
+
+const findKey = (character) => {
+  if (!character) return "";
+
+  const searchCharacter = character.toLowerCase();
+
+  for (const row of keyboardRows) {
+    for (const key of row) {
+      if (
+        typeof key.value === "string" &&
+        key.value.toLowerCase() === searchCharacter
+      ) {
+        return key.id;
+      }
+
+      if (
+        Array.isArray(key.label) &&
+        key.label.some(
+          (item) =>
+            String(item).toLowerCase() === searchCharacter
+        )
+      ) {
+        return key.id;
+      }
+
+      if (
+        typeof key.label === "string" &&
+        key.label.toLowerCase() === searchCharacter
+      ) {
+        return key.id;
+      }
+    }
+  }
+
+  return "";
+};
+
+// =========================================
+// VIRTUAL KEYBOARD COMPONENT
+// =========================================
+
 const VirtualKeyboard = ({
   text = "",
   duration = 60,
 
   restrictErrors = false,
+
   showFingerColors = true,
   showText = true,
   showStats = true,
@@ -23,6 +69,7 @@ const VirtualKeyboard = ({
 
   minWpm = 30,
   minAccuracy = 95,
+
   onKeyCorrect,
   onProgress,
   onComplete,
@@ -36,7 +83,6 @@ const VirtualKeyboard = ({
 
   const [typedStatus, setTypedStatus] = useState([]);
 
-  // Characters that have been typed incorrectly
   const [mistakeIndexes, setMistakeIndexes] = useState([]);
 
   const [pressedKey, setPressedKey] = useState("");
@@ -82,18 +128,22 @@ const VirtualKeyboard = ({
   );
 
   const restrictErrorsRef = useRef(restrictErrors);
-const currentCharacterRef = useRef(null);
+
+  const currentCharacterRef = useRef(null);
+
   const callbacksRef = useRef({
     onProgress,
     onComplete,
     onKeyError,
     onKeyCorrect,
-
   });
 
-  // Keep latest props accessible to event listeners
+  // =========================================
+  // KEEP LATEST PROPS
+  // =========================================
 
   textRef.current = text;
+
   durationRef.current = Math.max(
     1,
     Number(duration) || 60
@@ -106,112 +156,66 @@ const currentCharacterRef = useRef(null);
     onComplete,
     onKeyError,
     onKeyCorrect,
-
   };
 
   // =========================================
-  // HELPER FUNCTIONS
+  // ELAPSED TIME
   // =========================================
 
-  const getElapsedTime = () => {
+  const getElapsedTime = useCallback(() => {
     if (!startTimeRef.current) return 0;
 
     return Math.max(
       0,
       (Date.now() - startTimeRef.current) / 1000
     );
-  };
-
-  // Find virtual keyboard key ID
-
-  const findKey = (character) => {
-    if (!character) return "";
-
-    const searchCharacter = character.toLowerCase();
-
-    for (const row of keyboardRows) {
-      for (const key of row) {
-        if (
-          typeof key.value === "string" &&
-          key.value.toLowerCase() === searchCharacter
-        ) {
-          return key.id;
-        }
-
-        if (
-          Array.isArray(key.label) &&
-          key.label.some(
-            (item) =>
-              String(item).toLowerCase() === searchCharacter
-          )
-        ) {
-          return key.id;
-        }
-
-        if (
-          typeof key.label === "string" &&
-          key.label.toLowerCase() === searchCharacter
-        ) {
-          return key.id;
-        }
-      }
-    }
-
-    return "";
-  };
-
-  // =========================================
-  // METRICS
-  // =========================================
-
-  const getMetrics = (currentStats) => {
-    const elapsedSeconds = getElapsedTime();
-
-    const accuracy =
-      currentStats.total > 0
-        ? Math.round(
-            (currentStats.correct / currentStats.total) * 100
-          )
-        : 100;
-
-    const wpm =
-      elapsedSeconds > 0
-        ? Math.round(
-            currentStats.correct / 5 / (elapsedSeconds / 60)
-          )
-        : 0;
-
-    return {
-      accuracy,
-      wpm,
-      elapsedTime: elapsedSeconds,
-    };
-  };
+  }, []);
 
   // =========================================
   // UPDATE STATISTICS
   // =========================================
 
-  const updateStats = (updatedStats) => {
+  const updateStats = useCallback((updatedStats) => {
     statsRef.current = updatedStats;
     setStats(updatedStats);
-  };
+  }, []);
 
   // =========================================
   // SEND PROGRESS
   // =========================================
 
-  const sendProgress = (currentStats) => {
-    const metrics = getMetrics(currentStats);
+  const sendProgress = useCallback(
+    (currentStats) => {
+      const elapsedSeconds = getElapsedTime();
 
-    callbacksRef.current.onProgress?.({
-      ...currentStats,
-      ...metrics,
-    });
-  };
+      const accuracy =
+        currentStats.total > 0
+          ? Math.round(
+              (currentStats.correct / currentStats.total) * 100
+            )
+          : 100;
+
+      const wpm =
+        elapsedSeconds > 0
+          ? Math.round(
+              currentStats.correct /
+                5 /
+                (elapsedSeconds / 60)
+            )
+          : 0;
+
+      callbacksRef.current.onProgress?.({
+        ...currentStats,
+        accuracy,
+        wpm,
+        elapsedTime: elapsedSeconds,
+      });
+    },
+    [getElapsedTime]
+  );
 
   // =========================================
-  // FINISH TEST / LESSON
+  // FINISH LESSON / TEST
   // =========================================
 
   const finishLesson = useCallback(
@@ -222,11 +226,13 @@ const currentCharacterRef = useRef(null);
 
       setFinished(true);
       setStarted(false);
+
       setPressedKey("");
       setErrorKey("");
 
       if (errorTimeoutRef.current) {
         clearTimeout(errorTimeoutRef.current);
+        errorTimeoutRef.current = null;
       }
 
       const elapsedSeconds = getElapsedTime();
@@ -241,12 +247,16 @@ const currentCharacterRef = useRef(null);
       const wpm =
         elapsedSeconds > 0
           ? Math.round(
-              finalStats.correct / 5 / (elapsedSeconds / 60)
+              finalStats.correct /
+                5 /
+                (elapsedSeconds / 60)
             )
           : 0;
 
       const speedPassed = wpm >= minWpm;
+
       const accuracyPassed = accuracy >= minAccuracy;
+
       const completionPassed = completed === true;
 
       const passed =
@@ -275,15 +285,17 @@ const currentCharacterRef = useRef(null);
         completionPassed,
 
         passed,
+
         status: passed ? "PASSED" : "FAILED",
       };
 
       setTimeLeft(results.timeLeft);
 
       callbacksRef.current.onProgress?.(results);
+
       callbacksRef.current.onComplete?.(results);
     },
-    [minWpm, minAccuracy]
+    [getElapsedTime, minWpm, minAccuracy]
   );
 
   // =========================================
@@ -309,7 +321,7 @@ const currentCharacterRef = useRef(null);
     }, 100);
 
     return () => clearInterval(timer);
-  }, [started, finished, finishLesson]);
+  }, [started, finished, finishLesson, getElapsedTime]);
 
   // =========================================
   // KEY DOWN HANDLER
@@ -319,7 +331,7 @@ const currentCharacterRef = useRef(null);
     (event) => {
       if (finishedRef.current) return;
 
-      // Ignore repeated and special keys
+      // Ignore special and repeated keys
       if (
         event.key.length !== 1 ||
         event.repeat ||
@@ -342,7 +354,7 @@ const currentCharacterRef = useRef(null);
 
       const actualKeyId = findKey(actual);
 
-      // Highlight pressed virtual key
+      // Highlight pressed key
       setPressedKey(actualKeyId);
 
       // Start timer on first keypress
@@ -361,11 +373,13 @@ const currentCharacterRef = useRef(null);
           correct: statsRef.current.correct + 1,
           total: statsRef.current.total + 1,
         };
-callbacksRef.current.onKeyCorrect?.({
-  expected,
-  actual,
-  index: currentIndex,
-});
+
+        callbacksRef.current.onKeyCorrect?.({
+          expected,
+          actual,
+          index: currentIndex,
+        });
+
         updateStats(updatedStats);
 
         const updatedStatus = [
@@ -381,17 +395,15 @@ callbacksRef.current.onKeyCorrect?.({
         indexRef.current = nextIndex;
         setIndex(nextIndex);
 
-        // Clear temporary keyboard error highlight
+        // Clear temporary error highlight
         setErrorKey("");
 
         if (errorTimeoutRef.current) {
           clearTimeout(errorTimeoutRef.current);
+          errorTimeoutRef.current = null;
         }
 
-        // IMPORTANT:
-        // Do not remove mistakeIndexes.
-        // Previously incorrect characters stay red.
-
+        // Permanent mistakes remain red
         sendProgress(updatedStats);
 
         if (nextIndex >= currentText.length) {
@@ -399,8 +411,6 @@ callbacksRef.current.onKeyCorrect?.({
         }
 
         return;
-
-        
       }
 
       // =====================================
@@ -413,7 +423,6 @@ callbacksRef.current.onKeyCorrect?.({
         total: statsRef.current.total + 1,
       };
 
-      // Count error in BOTH modes
       updateStats(updatedStats);
 
       // =====================================
@@ -427,6 +436,7 @@ callbacksRef.current.onKeyCorrect?.({
         ];
 
         mistakeIndexesRef.current = updatedMistakes;
+
         setMistakeIndexes(updatedMistakes);
       }
 
@@ -448,6 +458,7 @@ callbacksRef.current.onKeyCorrect?.({
 
       errorTimeoutRef.current = setTimeout(() => {
         setErrorKey("");
+        errorTimeoutRef.current = null;
       }, 400);
 
       sendProgress(updatedStats);
@@ -457,8 +468,7 @@ callbacksRef.current.onKeyCorrect?.({
       // =====================================
 
       if (restrictErrorsRef.current) {
-        // Do not advance.
-        // The current character remains red.
+        // Do not advance on incorrect input
         return;
       }
 
@@ -472,18 +482,24 @@ callbacksRef.current.onKeyCorrect?.({
       ];
 
       typedStatusRef.current = updatedStatus;
+
       setTypedStatus(updatedStatus);
 
       const nextIndex = currentIndex + 1;
 
       indexRef.current = nextIndex;
+
       setIndex(nextIndex);
 
       if (nextIndex >= currentText.length) {
         finishLesson(updatedStats, true);
       }
     },
-    [finishLesson,sendProgress]
+    [
+      finishLesson,
+      sendProgress,
+      updateStats,
+    ]
   );
 
   // =========================================
@@ -508,22 +524,28 @@ callbacksRef.current.onKeyCorrect?.({
 
   useEffect(() => {
     window.addEventListener("keydown", handleKeyDown);
+
     window.addEventListener("keyup", handleKeyUp);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
+
       window.removeEventListener("keyup", handleKeyUp);
 
       if (errorTimeoutRef.current) {
         clearTimeout(errorTimeoutRef.current);
+        errorTimeoutRef.current = null;
       }
     };
   }, [handleKeyDown, handleKeyUp]);
 
+  // =========================================
+  // AUTO SCROLL CURRENT CHARACTER
+  // =========================================
 
-  //=========================================
   useEffect(() => {
     if (!autoScroll) return;
+
     currentCharacterRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "nearest",
@@ -556,7 +578,7 @@ callbacksRef.current.onKeyCorrect?.({
     : "";
 
   // =========================================
-  // JSX
+  // RENDER
   // =========================================
 
   return (
@@ -598,31 +620,40 @@ callbacksRef.current.onKeyCorrect?.({
 
       {showText && (
         <div className="typing-text-box">
-  {text.split("").map((character, i) => {
-    let className = "typing-character";
 
-    if (mistakeIndexes.includes(i)) {
-      className += " character-error";
-    } else if (i < typedStatus.length) {
-      className +=
-        typedStatus[i] === "correct"
-          ? " character-correct"
-          : " character-error";
-    } else if (i === index && !finished) {
-      className += " character-current";
-    }
+          {text.split("").map((character, i) => {
+            let className = "typing-character";
 
-    return (
-      <span
-        key={i}
-        ref={i === index ? currentCharacterRef : null}
-        className={className}
-      >
-        {character === " " ? "\u00A0" : character}
-      </span>
-    );
-  })}
-</div>      )}
+            if (mistakeIndexes.includes(i)) {
+              className += " character-error";
+            } else if (i < typedStatus.length) {
+              className +=
+                typedStatus[i] === "correct"
+                  ? " character-correct"
+                  : " character-error";
+            } else if (i === index && !finished) {
+              className += " character-current";
+            }
+
+            return (
+              <span
+                key={i}
+                ref={
+                  i === index
+                    ? currentCharacterRef
+                    : null
+                }
+                className={className}
+              >
+                {character === " "
+                  ? "\u00A0"
+                  : character}
+              </span>
+            );
+          })}
+
+        </div>
+      )}
 
       {/* =====================================
           FINISHED MESSAGE
@@ -651,63 +682,65 @@ callbacksRef.current.onKeyCorrect?.({
         ===================================== */
 
         showKeyboard && (
-        <div className="virtual-keyboard">
+          <div className="virtual-keyboard">
 
-          {keyboardRows.map((row, rowIndex) => (
+            {keyboardRows.map((row, rowIndex) => (
 
-            <div
-              className={`keyboard-row row-${rowIndex + 1}`}
-              key={rowIndex}
-            >
+              <div
+                className={`keyboard-row row-${rowIndex + 1}`}
+                key={rowIndex}
+              >
 
-              {row.map((key) => {
-                const isPressed = pressedKey === key.id;
-                const isError = errorKey === key.id;
-                const isNext = nextKey === key.id;
+                {row.map((key) => {
+                  const isPressed = pressedKey === key.id;
 
-                return (
-                  <div
-                    key={key.id}
-                    className={[
-                      "keyboard-key",
-                      `finger-${key.finger}`,
-                      key.home ? "home-key" : "",
-                      isPressed ? "key-pressed" : "",
-                      isError ? "key-incorrect" : "",
-                      isNext ? "key-next" : "",
-                    ]
-                      .filter(Boolean)
-                      .join(" ")}
+                  const isError = errorKey === key.id;
 
-                    style={{
-                      gridColumn: `span ${key.span || 2}`,
+                  const isNext = nextKey === key.id;
 
-                      ...(showFingerColors
-                        ? {
-                            "--finger-color":
-                              fingerColors[key.finger],
-                          }
-                        : {}),
-                    }}
-                  >
+                  return (
+                    <div
+                      key={key.id}
+                      className={[
+                        "keyboard-key",
+                        `finger-${key.finger}`,
+                        key.home ? "home-key" : "",
+                        isPressed ? "key-pressed" : "",
+                        isError ? "key-incorrect" : "",
+                        isNext ? "key-next" : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
 
-                    {Array.isArray(key.label) ? (
-                      <span className="key-symbols">
-                        <small>{key.label[0]}</small>
-                        <strong>{key.label[1]}</strong>
-                      </span>
-                    ) : (
-                      <span>{key.label}</span>
-                    )}
+                      style={{
+                        gridColumn: `span ${key.span || 2}`,
 
-                  </div>
-                );
-              })}
+                        ...(showFingerColors
+                          ? {
+                              "--finger-color":
+                                fingerColors[key.finger],
+                            }
+                          : {}),
+                      }}
+                    >
 
-            </div>
-          ))}
+                      {Array.isArray(key.label) ? (
+                        <span className="key-symbols">
+                          <small>{key.label[0]}</small>
+                          <strong>{key.label[1]}</strong>
+                        </span>
+                      ) : (
+                        <span>{key.label}</span>
+                      )}
 
-        </div>
+                    </div>
+                  );
+                })}
+
+              </div>
+            ))}
+
+          </div>
         )
       )}
 

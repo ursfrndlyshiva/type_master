@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
+
+import React, { useEffect, useRef, useState } from "react";
 
 import VirtualKeyboard from "../components/Virtualkeyboard";
 
@@ -7,8 +8,6 @@ import {
   generateWordsForLetters,
   alphabet,
 } from "../utils/wordGenerator";
-
-import "../styles.css";
 
 import {
   STORAGE_KEYS,
@@ -25,6 +24,8 @@ import {
 } from "../utils/typingCalculations";
 
 import { useAppSettings } from "../hooks/useAppSettings";
+
+import "../styles.css";
 
 // =====================================
 // INITIAL STATISTICS
@@ -76,6 +77,8 @@ const WeakKeyDetection = () => {
 
   const [practiceResults, setPracticeResults] = useState([]);
 
+  const [lastPracticeResult, setLastPracticeResult] = useState(null);
+
   // =====================================
   // SAVE STATISTICS
   // =====================================
@@ -96,6 +99,7 @@ const WeakKeyDetection = () => {
     );
 
     assessmentStatsRef.current = updated;
+
     setAssessmentStats(updated);
   };
 
@@ -108,14 +112,12 @@ const WeakKeyDetection = () => {
   };
 
   // =====================================
-  // GET LETTER ACCURACY
+  // LETTER ACCURACY
   // =====================================
 
-  const getAccuracy = (letter, stats = assessmentStats) =>
-    getKeyAccuracy(letter, stats);
-
-  const calculateWeakLetters = (stats) =>
-    findWeakKeys(stats);
+  const getAccuracy = (letter, stats = assessmentStats) => {
+    return getKeyAccuracy(letter, stats);
+  };
 
   // =====================================
   // COMPLETE ASSESSMENT
@@ -127,17 +129,20 @@ const WeakKeyDetection = () => {
     setAssessmentStats(results);
     setSavedStats(results);
 
-    const weak = calculateWeakLetters(results);
+    const weak = findWeakKeys(results);
 
     setWeakLetters(weak);
+
     setPhase("results");
   };
 
   // =====================================
-  // GENERATE WORDS FOR ONE LETTER
+  // GENERATE WORDS FOR LETTER
   // =====================================
 
   const createLetterPractice = (letter, count = 25) => {
+    if (!letter) return "";
+
     const words = generateWordsForLetters(
       [letter],
       count
@@ -165,6 +170,8 @@ const WeakKeyDetection = () => {
 
     setPracticeResults([]);
 
+    setLastPracticeResult(null);
+
     setSelectedLetter(firstLetter);
 
     setPracticeText(words);
@@ -185,7 +192,6 @@ const WeakKeyDetection = () => {
   const nextWeakLetter = () => {
     const nextIndex = weakPracticeIndex + 1;
 
-    // All weak letters completed
     if (nextIndex >= weakLetters.length) {
       setPhase("practiceComplete");
       return;
@@ -210,30 +216,42 @@ const WeakKeyDetection = () => {
       `Practice Letter ${nextLetter.toUpperCase()}`
     );
 
+    setLastPracticeResult(null);
+
     setSessionId((previous) => previous + 1);
   };
 
   // =====================================
-  // COMPLETE CURRENT WEAK LETTER
+  // HANDLE PRACTICE COMPLETION
   // =====================================
 
-  const handleWeakPracticeComplete = (result) => {
-    if (!result.completed) return;
+  const handlePracticeComplete = (result) => {
+    if (!result.completed) {
+      setLastPracticeResult(result);
+      return;
+    }
+
+    const practiceResult = {
+      letter: selectedLetter,
+      wpm: result.wpm,
+      accuracy: result.accuracy,
+      errors: result.errors,
+    };
 
     setPracticeResults((previous) => [
       ...previous,
-      {
-        letter: selectedLetter,
-        wpm: result.wpm,
-        accuracy: result.accuracy,
-      },
+      practiceResult,
     ]);
 
-    nextWeakLetter();
+    setLastPracticeResult(result);
+
+    if (practiceMode === "weak") {
+      nextWeakLetter();
+    }
   };
 
   // =====================================
-  // START A-Z PRACTICE
+  // START INDIVIDUAL A-Z PRACTICE
   // =====================================
 
   const startLetterPractice = (letter) => {
@@ -251,13 +269,15 @@ const WeakKeyDetection = () => {
       `Words Containing ${letter.toUpperCase()}`
     );
 
+    setLastPracticeResult(null);
+
     setSessionId((previous) => previous + 1);
 
     setPhase("practice");
   };
 
   // =====================================
-  // GENERATE ANOTHER SET OF WORDS
+  // GENERATE ANOTHER WORD SET
   // =====================================
 
   const generateAnotherSet = () => {
@@ -273,6 +293,8 @@ const WeakKeyDetection = () => {
     if (!words) return;
 
     setPracticeText(words);
+
+    setLastPracticeResult(null);
 
     setSessionId((previous) => previous + 1);
   };
@@ -292,6 +314,10 @@ const WeakKeyDetection = () => {
 
     setWeakLetters([]);
 
+    setPracticeResults([]);
+
+    setLastPracticeResult(null);
+
     setPhase("assessment");
   };
 
@@ -309,6 +335,8 @@ const WeakKeyDetection = () => {
     setSavedStats(empty);
 
     setWeakLetters([]);
+
+    setPracticeResults([]);
 
     removeStoredValue(STORAGE_KEYS.weakKeys);
   };
@@ -472,6 +500,7 @@ const WeakKeyDetection = () => {
               </div>
 
               <button
+                type="button"
                 className="weak-secondary-button"
                 onClick={restartAssessment}
               >
@@ -491,6 +520,7 @@ const WeakKeyDetection = () => {
                 <div className="weak-letter-list">
 
                   {weakLetters.map((item) => (
+
                     <div
                       className="weak-letter-item"
                       key={item.letter}
@@ -507,6 +537,7 @@ const WeakKeyDetection = () => {
                         {item.errors} Errors
                       </small>
                     </div>
+
                   ))}
 
                 </div>
@@ -524,6 +555,7 @@ const WeakKeyDetection = () => {
             </div>
 
             <button
+              type="button"
               className="weak-primary-button"
               onClick={startWeakPractice}
               disabled={weakLetters.length === 0}
@@ -574,7 +606,7 @@ const WeakKeyDetection = () => {
                     </span>
 
                     <small>
-                      {item.errors} Errors
+                      {item?.errors || 0} Errors
                     </small>
                   </div>
                 );
@@ -605,6 +637,7 @@ const WeakKeyDetection = () => {
             </div>
 
             <button
+              type="button"
               className="weak-secondary-button"
               onClick={backToResults}
             >
@@ -621,22 +654,20 @@ const WeakKeyDetection = () => {
               <div className="weak-practice-progress">
 
                 {weakLetters.map((item, i) => (
+
                   <div
                     key={item.letter}
                     className={[
                       "weak-practice-letter",
-                      i === weakPracticeIndex
-                        ? "active"
-                        : "",
-                      i < weakPracticeIndex
-                        ? "completed"
-                        : "",
+                      i === weakPracticeIndex ? "active" : "",
+                      i < weakPracticeIndex ? "completed" : "",
                     ]
                       .filter(Boolean)
                       .join(" ")}
                   >
                     {item.letter.toUpperCase()}
                   </div>
+
                 ))}
 
               </div>
@@ -669,18 +700,52 @@ const WeakKeyDetection = () => {
             autoScroll={settings.autoScroll}
             minWpm={0}
             minAccuracy={0}
-            onComplete={
-              practiceMode === "weak"
-                ? handleWeakPracticeComplete
-                : undefined
-            }
+            onComplete={handlePracticeComplete}
           />
+
+          {/* LATEST PRACTICE RESULT */}
+
+          {lastPracticeResult && (
+
+            <div className="weak-result-box">
+
+              <h3>📊 Practice Result</h3>
+
+              <div className="assessment-info">
+
+                <div>
+                  <strong>
+                    {lastPracticeResult.wpm || 0}
+                  </strong>
+                  <span>WPM</span>
+                </div>
+
+                <div>
+                  <strong>
+                    {lastPracticeResult.accuracy || 0}%
+                  </strong>
+                  <span>Accuracy</span>
+                </div>
+
+                <div>
+                  <strong>
+                    {lastPracticeResult.errors || 0}
+                  </strong>
+                  <span>Errors</span>
+                </div>
+
+              </div>
+
+            </div>
+
+          )}
 
           {/* PRACTICE CONTROLS */}
 
           <div className="weak-practice-controls">
 
             <button
+              type="button"
               className="weak-secondary-button"
               onClick={generateAnotherSet}
             >
@@ -690,6 +755,7 @@ const WeakKeyDetection = () => {
             {practiceMode === "weak" && (
 
               <button
+                type="button"
                 className="weak-primary-button"
                 onClick={nextWeakLetter}
               >
@@ -727,6 +793,7 @@ const WeakKeyDetection = () => {
           <div className="weak-completed-list">
 
             {weakLetters.map((item) => (
+
               <div
                 className="weak-completed-item"
                 key={item.letter}
@@ -737,11 +804,54 @@ const WeakKeyDetection = () => {
 
                 <span>✅ Completed</span>
               </div>
+
             ))}
 
           </div>
 
+          {/* PRACTICE PERFORMANCE */}
+
+          <div className="weak-result-box">
+
+            <h3>📊 Your Practice Performance</h3>
+
+            {practiceResults.length > 0 ? (
+
+              <div className="alphabet-stats">
+
+                {practiceResults.map((result, index) => (
+
+                  <div
+                    className="alphabet-stat"
+                    key={`${result.letter}-${index}`}
+                  >
+                    <strong>
+                      {result.letter.toUpperCase()}
+                    </strong>
+
+                    <span>
+                      {result.accuracy}%
+                    </span>
+
+                    <small>
+                      {result.wpm} WPM
+                    </small>
+                  </div>
+
+                ))}
+
+              </div>
+
+            ) : (
+
+              <p>No completed practice sessions recorded.</p>
+
+            )}
+
+          </div>
+
           <button
+            type="button"
             className="weak-primary-button"
             onClick={backToResults}
           >
@@ -779,6 +889,7 @@ const WeakKeyDetection = () => {
 
             return (
               <button
+                type="button"
                 key={letter}
                 className={[
                   "all-key-button",
@@ -826,6 +937,7 @@ const WeakKeyDetection = () => {
         </div>
 
         <button
+          type="button"
           className="weak-secondary-button"
           onClick={resetSavedStats}
         >
