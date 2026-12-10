@@ -8,7 +8,7 @@ const root = ReactDOM.createRoot(
 );
 
 root.render(
-  <BrowserRouter  basename="/type_master">
+  <BrowserRouter>
     <App />
   </BrowserRouter>
 );
