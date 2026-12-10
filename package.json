@@ -21,7 +21,6 @@
     "sweetalert2": "^11.26.26",
     "web-vitals": "^2.1.4"
   },
-   "homepage": "https://ursfrndlyshiva.github.io/type_master",
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
