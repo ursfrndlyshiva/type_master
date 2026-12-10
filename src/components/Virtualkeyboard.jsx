@@ -483,7 +483,7 @@ callbacksRef.current.onKeyCorrect?.({
         finishLesson(updatedStats, true);
       }
     },
-    [finishLesson]
+    [finishLesson,sendProgress]
   );
 
   // =========================================
@@ -500,7 +500,7 @@ callbacksRef.current.onKeyCorrect?.({
 
       return current;
     });
-  }, [sendProgress]);
+  }, []);
 
   // =========================================
   // KEYBOARD EVENT LISTENERS
