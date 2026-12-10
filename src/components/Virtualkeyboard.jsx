@@ -500,7 +500,7 @@ callbacksRef.current.onKeyCorrect?.({
 
       return current;
     });
-  }, []);
+  }, [sendProgress]);
 
   // =========================================
   // KEYBOARD EVENT LISTENERS

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
 
 import VirtualKeyboard from "../components/Virtualkeyboard";
 import { useAppSettings } from "../hooks/useAppSettings";
